@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>484 期末 A4 补充清单</title>
-<meta name="claude:search" content="数据库课程期末考试手写 A4 资料的检查与补充讲义。逐条讲解要改的错误、选择题知识点（索引、事务、MVCC、向量检索与 RAG、SQL NULL、PL/pgSQL、ER 约束）和四道大题的补充，每条配小表格例子和可点开答案的课堂原题。也可称为 cheat sheet 补充、考前速查讲义。">
+<meta name="claude:search" content="数据库课程期末考试的补充讲义。每个知识点先用大白话讲清楚概念，再给小表格例子和可点开答案的课堂原题，覆盖索引与执行计划、事务、MVCC、向量检索与 RAG、SQL NULL、PL/pgSQL、ER 约束和四道大题。也可称为考前速查讲义、cheat sheet 补充。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--panel:light-dark(#fff,#221f1c);--rule:light-dark(#cfcac2,#3a3530);--brick:light-dark(#c8371e,#ef6a4f);--mute:light-dark(#5d5750,#a9a199);--code:light-dark(#f3f1ed,#2b2723);--ok:light-dark(#1d6b3a,#6fcf8f)}
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#141210,#ece8e2);--panel:light-dark(#fff,#221f1c);--rule:light-dark(#cfcac2,#3a3530);--brick:light-dark(#c8371e,#ef6a4f);--mute:light-dark(#5d5750,#a9a199);--code:light-dark(#f3f1ed,#2b2723);--ok:light-dark(#1d6b3a,#6fcf8f);--why:light-dark(#fff4f1,#2e1d18)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Schibsted Grotesk","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Schibsted Grotesk","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;overflow-x:clip}
 .band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1100px;margin:0 auto}
+.wrap{max-width:1000px;margin:0 auto}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.08;margin:0 0 12px}
 h2{font-size:clamp(26px,3.4vw,34px);line-height:1.15;margin:0 0 8px}
-h3{font-size:20px;margin:28px 0 8px;line-height:1.3}
-h4{font-size:16px;margin:16px 0 6px}
-p,li{max-width:72ch}
+h3{font-size:21px;margin:34px 0 10px;line-height:1.3;padding-top:10px;border-top:1px dashed var(--rule)}
+h4{font-size:17px;margin:18px 0 6px}
+p,li{max-width:74ch}
 p{margin:0 0 10px}
-ul,ol{margin:0 0 10px;padding-left:1.3em}
-li{margin:3px 0}
+ul,ol{margin:0 0 12px;padding-left:1.3em}
+li{margin:4px 0}
 .lead{font-size:17px;color:var(--mute)}
-b.r,.r{color:var(--brick)}
+.r{color:var(--brick)}
 code{font-family:Consolas,"JetBrains Mono",monospace;font-size:.92em;background:var(--code);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
 pre{background:var(--code);padding:10px 12px;overflow-x:auto;font:14px/1.5 Consolas,"JetBrains Mono",monospace;margin:6px 0 12px;border-radius:4px}
 pre code{background:none;padding:0}
@@ -41,7 +41,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 .blk{border:1px solid var(--rule);padding:6px 8px;display:flex;flex-direction:column;justify-content:space-between}
 .blk small{color:var(--mute);font-size:13px}
 .old{background:light-dark(#f1efeb,#2a2622);color:var(--mute)}
-.new{border:2px solid var(--brick);background:light-dark(#fff4f1,#2e1d18)}
+.new{border:2px solid var(--brick);background:var(--why)}
 .new b{color:var(--brick)}
 .cap{font-size:14px;color:var(--mute);margin-top:10px}
 .sec{border-top:1px solid var(--rule)}
@@ -50,11 +50,15 @@ nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid
 .box{background:var(--panel);border:1px solid var(--rule);padding:14px 18px;margin:12px 0}
 .alt .box{background:var(--bg)}
 .fixbox{border-left:6px solid var(--brick)}
-.ex{border-left:4px solid var(--ink);padding:4px 0 4px 14px;margin:10px 0 14px}
+.why{background:var(--why);border:1px solid var(--brick);padding:12px 16px;margin:10px 0 14px;border-radius:4px}
+.why>b:first-child{color:var(--brick);display:block;margin-bottom:4px}
+.sheetline{border:2px dashed var(--ink);padding:8px 14px;margin:12px 0;font-family:Consolas,monospace;font-size:14px;line-height:1.6}
+.sheetline::before{content:"抄到纸上：";font-family:"Noto Sans SC",sans-serif;font-weight:700;display:block}
+.ex{border-left:4px solid var(--ink);padding:4px 0 4px 14px;margin:12px 0 16px}
 .ex>b:first-child{display:block;margin-bottom:4px}
 .tw{overflow-x:auto;margin:6px 0 12px}
 table{border-collapse:collapse;font-size:15px}
-th,td{border:1px solid var(--rule);padding:4px 10px;text-align:left;vertical-align:top}
+th,td{border:1px solid var(--rule);padding:5px 10px;text-align:left;vertical-align:top}
 th{background:var(--code);font-weight:600}
 .alt th{background:var(--bg)}
 td.y{color:var(--ok);font-weight:600}td.n{color:var(--brick);font-weight:600}
@@ -64,7 +68,6 @@ summary{cursor:pointer;padding:10px 14px;font-weight:600;min-height:44px;list-st
 details>div{padding:0 14px 12px}
 details ol{list-style:upper-alpha}
 .ans{color:var(--ok);font-weight:600}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px}
 footer{font-size:14px;color:var(--mute)}
 </style>
 </head>
@@ -74,9 +77,9 @@ footer{font-size:14px;color:var(--mute)}
 <div class="wrap hero">
   <div>
     <h1>纸上 3 处要改，反面右半边再补 7 块</h1>
-    <p class="lead">CS4840J 期末手写 A4 的检查讲义。每个知识点都配有小例子；灰底框是课件 in-class check 的原题，点开看答案，最接近期末单选的风格。</p>
-    <p>考试结构：Q1–Q10 单选 20 分，覆盖 W01–W12；Q11 SQL、视图、函数 33 分；Q12 触发器 7 分；Q13 FD 与范式 20 分；Q14 可串行化 20 分。</p>
-    <p>怎么用这份讲义：先改错；再把带 <b class="r">★</b> 的内容抄到反面右半边（右图红框）；例子不用抄，看懂就行，考场上靠纸上的规则加你的理解来推。</p>
+    <p class="lead">CS4840J 期末手写 A4 的补充讲义。每一节都按同样的顺序写：<b>红框</b>用大白话讲概念是什么、为什么；<b>虚线框</b>是压缩好、可以直接抄到 A4 上的句子；再往下是例子和课件原题（点开看答案）。</p>
+    <p>考试结构：Q1–Q10 单选共 20 分，覆盖 W01–W12；Q11 SQL、视图、函数 33 分；Q12 触发器 7 分；Q13 FD 与范式 20 分；Q14 可串行化 20 分。</p>
+    <p>建议顺序：先改错，再按目录把带 ★ 的几节读懂，最后把虚线框里的句子抄到反面右半边（右图红框位置）。</p>
   </div>
   <figure style="margin:0">
     <div class="sheet" role="img" aria-label="A4 反面版面示意：左栏已有 Q13、Q14，右栏上方已有连接算法，下面依次新增索引与计划、事务、MVCC、向量与 RAG、SQL NULL 陷阱、Q13 与 Q12 补充">
@@ -114,39 +117,40 @@ footer{font-size:14px;color:var(--mute)}
 
   <div class="box fixbox">
     <h4>1. RIGHT JOIN 的例子写错了</h4>
-    <p>纸上的例子：左表 L 的键是 {1,2}，右表 R 的键是 {2,3}。四种连接的正确结果：</p>
+    <p>先回忆外连接在做什么：普通 JOIN 只留下两边能配上的行；外连接会把某一边“配不上的行”也留下来，另一边的列填 NULL。LEFT 留左表全部，RIGHT 留右表全部，FULL 两边都留。</p>
+    <p>纸上的例子：左表 L 的键是 {1,2}，右表 R 的键是 {2,3}。只有 2 能配上。</p>
     <div class="tw"><table>
-      <tr><th>连接</th><th>保留谁</th><th>结果</th></tr>
-      <tr><td>INNER JOIN</td><td>只留匹配的</td><td>(2,2)</td></tr>
-      <tr><td>LEFT JOIN</td><td>左表全留，右边补 NULL</td><td>(1,NULL)、(2,2)</td></tr>
-      <tr><td class="n">RIGHT JOIN</td><td>右表全留，左边补 NULL</td><td class="n">(2,2)、(NULL,3)</td></tr>
+      <tr><th>连接</th><th>保留谁</th><th>结果 (L, R)</th></tr>
+      <tr><td>INNER JOIN</td><td>只留配上的</td><td>(2,2)</td></tr>
+      <tr><td>LEFT JOIN</td><td>左表全留：1 配不上，右边填 NULL</td><td>(1,NULL)、(2,2)</td></tr>
+      <tr><td class="n">RIGHT JOIN</td><td>右表全留：3 配不上，左边填 NULL</td><td class="n">(2,2)、(NULL,3)</td></tr>
       <tr><td>FULL JOIN</td><td>两边都留</td><td>(1,NULL)、(2,2)、(NULL,3)</td></tr>
       <tr><td>CROSS JOIN</td><td>两两配对，不看条件</td><td>(1,2)、(1,3)、(2,2)、(2,3)</td></tr>
     </table></div>
-    <p>纸上 RIGHT JOIN 那行写的是 (1,NULL)(2,2)，那是 LEFT JOIN 的结果。记法：RIGHT JOIN 里 NULL 出现在<b>左边</b>那一列，因为被保留的是右表。</p>
+    <p>纸上 RIGHT JOIN 那行写成了 (1,NULL)(2,2)，那是 LEFT JOIN 的结果。记法：被保留的是哪一边，NULL 就出现在<b>另一边</b>。</p>
   </div>
 
   <div class="box fixbox">
     <h4>2. Q12 触发器没处理工资为 NULL 的情况</h4>
-    <p>例子：Department 10 的 totSal 现在是 450。插入一个新员工 (id=3, dept=10, salary=NULL)。</p>
+    <p>SQL 里任何数和 NULL 做加减，结果都是 NULL。例：Department 10 的 totSal 现在是 450，插入新员工 (id=3, dept=10, salary=NULL)：</p>
     <pre>UPDATE Department SET totSal = totSal + NEW.salary WHERE id = NEW.dept;
--- 450 + NULL = NULL，部门 10 的总额从此变成 NULL，之后再加多少都是 NULL</pre>
-    <p>改法：所有用到 salary 的地方加 COALESCE，把 NULL 当 0。</p>
+-- 450 + NULL = NULL，部门 10 的总额变成 NULL，以后再加多少都还是 NULL</pre>
+    <p>改法：用 <code>COALESCE(x, 0)</code>，意思是“x 是 NULL 就当 0”。</p>
     <pre>SET totSal = totSal - COALESCE(OLD.salary, 0) WHERE id = OLD.dept;
 SET totSal = totSal + COALESCE(NEW.salary, 0) WHERE id = NEW.dept;</pre>
-    <p>dept 为 NULL 时不用管：<code>WHERE id = NULL</code> 匹配不到任何行，什么也不更新，这正好是对的。</p>
+    <p>dept 为 NULL 不用处理：<code>WHERE id = NULL</code> 匹配不到任何部门，什么也不更新，正好是对的。</p>
   </div>
 
   <div class="box fixbox">
     <h4>3. Q13 的 SCID 例子漏了“最高范式”</h4>
     <p>R(S,C,I,D)，F = {SC→I, I→C, C→D}。完整推导：</p>
     <ol>
-      <li>求键：S 只在左边出现，一定在每个键里；D 只在右边出现，一定不在任何键里。S⁺ = S，不够。SC⁺ = SCID ✓；SI⁺ = SI → C → D = SCID ✓。候选键是 <b>SC 和 SI</b>。</li>
-      <li>主属性 = S, C, I；非主属性 = D。</li>
-      <li>查 2NF：C→D 中，C 是候选键 SC 的真子集，D 是非主属性，属于<b>部分依赖</b>，违反 2NF。</li>
+      <li>找键：S 只出现在箭头左边，任何键都必须含 S；D 只出现在右边，任何键都不需要 D。S⁺ = S 不够。SC⁺：SC→I 得 I，C→D 得 D，= SCID ✓。SI⁺：I→C 得 C，C→D 得 D，= SCID ✓。候选键是 <b>SC 和 SI</b>。</li>
+      <li>主属性（出现在某个候选键里的）：S、C、I；非主属性：D。</li>
+      <li>查 2NF：C→D 里，C 只是键 SC 的“一部分”，却决定了非主属性 D，叫<b>部分依赖</b>，违反 2NF。</li>
       <li>结论：R 最高只到 <b class="r">1NF</b>。</li>
     </ol>
-    <p>你纸上后面的分解（CD、SI、IC 达到 BCNF，丢了 SC→I）是对的，只是缺了这句结论。考题常问“最高满足哪个范式”，一定要写。</p>
+    <p>你纸上后面的分解（CD、SI、IC 达到 BCNF，丢了 SC→I）是对的，只是缺这句结论。题目常问“最高满足哪个范式”。</p>
   </div>
 </div>
 </section>
@@ -155,80 +159,150 @@ SET totSal = totSal + COALESCE(NEW.salary, 0) WHERE id = NEW.dept;</pre>
 <section class="band alt sec" id="idx">
 <div class="wrap">
   <h2>★ 索引与执行计划（W10）</h2>
-  <p class="lead">你纸上只有连接算法，索引和 EXPLAIN 部分是空的。老师复习课 p16 和 p23 都点了这一块。</p>
+  <p class="lead">你纸上只有连接算法，这一节其余部分是空的。老师复习课 p16、p17、p23 都点了这一块。</p>
 
-  <h3>要抄的规则</h3>
-  <ul>
-    <li>主键 = UNIQUE + NOT NULL，PostgreSQL 会<b>自动</b>建一个唯一 B-tree 索引。</li>
-    <li>B-tree 键是有序的，支持 <code>=</code>、范围（<code>&lt;</code> <code>BETWEEN</code>）和排序；Hash 索引只支持 <code>=</code>。</li>
-    <li>命中的行少 → 走索引划算；命中多 → Seq Scan 更便宜。有能用的索引，规划器也不一定用。</li>
-    <li>每个索引占空间；每次 INSERT 都要同时维护表和<b>所有</b>索引。</li>
-    <li>EXPLAIN 只估计：cost、rows 是估计值。EXPLAIN ANALYZE 真跑：actual time、actual rows 是实测值，actual rows 是<b>每轮平均</b>，总行数 = rows × loops。</li>
-  </ul>
-
-  <div class="ex"><b>例 1：为什么一个走索引、一个不走</b>
-    <p>orders 表 100,000 行，customer_id 和 status 上都有 B-tree 索引。</p>
-    <div class="tw"><table>
-      <tr><th>查询</th><th>命中</th><th>比例</th><th>合理计划</th></tr>
-      <tr><td><code>WHERE customer_id = 42</code></td><td>10 行</td><td>0.01%</td><td>Index Scan：查索引找到 10 个位置，回表取 10 行</td></tr>
-      <tr><td><code>WHERE status = 'pending'</code></td><td>80,000 行</td><td>80%</td><td>Seq Scan：几乎每页都要读，不如直接顺序扫</td></tr>
-    </table></div>
-    <p>答题模板（老师 p25 说的“强答案”）：“10/100,000 行匹配，索引只需取约 10 行；顺序扫描要读所有页，所以选索引。”先写规则，再代数字，最后下结论。</p>
+  <h3>1. 索引是什么</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>假设 orders 表有 10 万行，你要找 customer_id = 42 的订单。</p>
+    <ul>
+      <li><b>没有索引</b>：数据库只能从第一行读到最后一行，逐行检查 customer_id 是不是 42。这叫 <b>Seq Scan（顺序扫描）</b>。</li>
+      <li><b>有索引</b>：索引是另外存的一份“键值 → 这行在表里哪个位置”的目录，像书后面的索引页。先在目录里找到 42，拿到位置，直接去表里取那几行。这叫 <b>Index Scan</b>。</li>
+    </ul>
+    <p>索引的好处是找得快；代价是要多占一份空间，而且表里每插入、修改、删除一行，目录也要跟着改。</p>
   </div>
 
-  <div class="ex"><b>例 2：读 EXPLAIN ANALYZE</b>
-    <pre>Nested Loop  (cost=0.29..85.10 rows=8 width=20) (actual time=0.02..0.31 rows=120 loops=1)
-  -&gt; Seq Scan on sailors r  (... rows=40 ...) (actual ... rows=40 loops=1)
-  -&gt; Index Scan using reserves_sid_idx on reserves s  (... rows=1 ...) (actual ... rows=3 loops=40)
-       Index Cond: (sid = r.sid)</pre>
+  <h3>2. 主键为什么自动带一个索引</h3>
+  <div class="why"><b>先弄懂</b>
+    <p><code>CREATE TABLE Students (id integer PRIMARY KEY, stype text);</code></p>
+    <p>主键 = 两个要求：<b>NOT NULL</b>（不能空）+ <b>UNIQUE</b>（不能重复）。</p>
+    <p>为了保证不重复，每次 <code>INSERT … VALUES (42, …)</code> 数据库都得检查“表里有没有 42”。如果每次都扫 10 万行，插入就太慢了。所以 PostgreSQL 在你写 PRIMARY KEY 时就<b>自动</b>在 id 上建一个索引，查重直接查目录。这个索引还负责拒绝重复值，所以叫<b>唯一（unique）B-tree 索引</b>。</p>
     <ul>
-      <li>外层是 sailors 的 Seq Scan，输出 40 行；内层 Index Scan 执行了 <b>40 轮</b>（每个外层行一轮）。</li>
-      <li>内层 actual rows=3 loops=40：每轮平均 3 行，共约 3 × 40 = <b>120 行</b>。</li>
-      <li>顶层估计 rows=8，实测 120：估计偏差很大，说明统计信息不准。估计和实测是两回事。</li>
-      <li>这就是 index nested loop：外层逐行，内层用索引按 sid 查。</li>
+      <li>只写了 PRIMARY KEY、没写过 CREATE INDEX：id 上<b>已经有</b>唯一 B-tree 索引。</li>
+      <li>再手动写 <code>CREATE INDEX ON Students(id)</code>：多余，等于建两份一样的目录，多占空间、插入时多维护一份。</li>
+      <li>stype 不是主键，上面<b>没有</b>索引。</li>
     </ul>
   </div>
 
-  <div class="ex"><b>例 3：Bitmap 扫描</b>
-    <pre>Bitmap Heap Scan on orders   (Recheck Cond: customer_id BETWEEN 40 AND 45)
-  -&gt; Bitmap Index Scan on orders_customer_idx</pre>
-    <p>执行顺序是从下往上：Bitmap Index Scan 先在索引里收集所有匹配行的<b>位置</b>，排成位图；Bitmap Heap Scan 再按页顺序把这些行从表里取出来。适合“命中不多也不少”的情况，同一页上的多行只读一次。</p>
+  <h3>3. B-tree 和 Hash：区别在“排不排序”</h3>
+  <div class="why"><b>先弄懂</b>
+    <p><b>B-tree</b> 像按学号从小到大排好的名单，相邻的值连在一起：</p>
+    <pre>叶子层：… 38 → 39 → 40 → 41 → 42 → 43 → 44 → 45 → 46 …   （有序，相邻相连）</pre>
+    <ul>
+      <li>等值 <code>id = 42</code>：在有序名单里往下找，很快定位。✓</li>
+      <li>范围 <code>id BETWEEN 40 AND 45</code>：先找到 40，再沿着链往右走 41、42…45，碰到 46 就停。因为有序，区间里的值都挨在一起。✓</li>
+      <li>排序 <code>ORDER BY id</code>：本来就是有序的，按顺序读出即可。✓</li>
+    </ul>
+    <p><b>Hash</b> 用一个函数把值打散到不同的桶里，比如 h(id) = id % 10：</p>
+    <pre>桶 0: 40, 50, 30      桶 1: 41, 61      桶 2: 42, 12
+桶 3: 43              桶 4: 44          桶 5: 45 …</pre>
+    <ul>
+      <li>等值 <code>id = 42</code>：算 42 % 10 = 2，直接去 2 号桶。✓ 非常快。</li>
+      <li>范围 40～45：这些值散在 0～5 好几个桶里，每个桶还混着 50、12、61 这种不相干的值。Hash 只知道“某一个确定的值在哪个桶”，不知道“哪些值在 40 到 45 之间”。✗</li>
+      <li>排序：桶里没有大小顺序。✗</li>
+    </ul>
+    <p>一句话：<b>B-tree 是排好序的名单，能找区间；Hash 是打散的桶，只能找一个确定的值。</b></p>
   </div>
 
-  <div class="ex"><b>例 4：连接行数和连接算法</b>
-    <p>R.k = [1, 1, 2]，S.k = [1, 1, 1, 3]，做 <code>R JOIN S ON R.k = S.k</code>：键 1 在左边 2 次、右边 3 次，产生 2 × 3 = 6 行；键 2、3 没有匹配。结果 <b>6 行</b>。不管用 nested loop、hash 还是 merge join，都是这 6 行，只是输出顺序可能不同。</p>
+  <h3>4. 有索引就一定用吗？——看“命中多少行”</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>走索引不是免费的：每找到一个位置，都要跳到表里对应的页去取这一行（叫“回表”）。命中的行分散在不同的页上，就要东跳一下西跳一下。</p>
+    <ul>
+      <li>命中<b>很少</b>（10 行 / 10 万行 = 0.01%）：跳 10 次就完了，比读完 10 万行快得多 → 走索引。</li>
+      <li>命中<b>很多</b>（8 万行 / 10 万行 = 80%）：几乎每一页都要跳去读，还是乱序跳。不如从头到尾顺序读一遍表 → Seq Scan 更便宜。</li>
+    </ul>
+    <p>“命中比例”叫<b>选择率</b>。规划器（planner）根据统计信息<b>估计</b>选择率，再决定用哪个计划。所以“有能用的索引”≠“一定会用”。</p>
   </div>
+
+  <h3>5. 读执行计划：EXPLAIN 和 EXPLAIN ANALYZE</h3>
+  <div class="why"><b>先弄懂</b>
+    <ul>
+      <li><code>EXPLAIN 查询</code>：<b>不执行</b>，只告诉你规划器打算怎么做，以及它的<b>估计</b>：cost（代价，一个相对单位，不是毫秒）、rows（估计输出多少行）。</li>
+      <li><code>EXPLAIN ANALYZE 查询</code>：<b>真的执行</b>一遍，除了估计，还给出<b>实测</b>：actual time（毫秒）、actual rows（实际行数）、loops（这个节点执行了几轮）。</li>
+      <li>actual rows 是<b>每轮的平均值</b>，这个节点总共输出 ≈ actual rows × loops。</li>
+      <li>计划是一棵树，缩进越深越先执行；下层把结果交给上层。</li>
+    </ul>
+  </div>
+
+  <div class="ex"><b>例：读一段 EXPLAIN ANALYZE</b>
+    <pre>Nested Loop  (cost=0.29..85.10 rows=8) (actual time=0.02..0.31 rows=120 loops=1)
+  -&gt; Seq Scan on sailors r  (rows=40) (actual rows=40 loops=1)
+  -&gt; Index Scan using reserves_sid_idx on reserves s  (rows=1) (actual rows=3 loops=40)
+       Index Cond: (sid = r.sid)</pre>
+    <ul>
+      <li>外层：对 sailors 顺序扫描，输出 40 行。</li>
+      <li>内层：对每个 sailor 去 reserves 的 sid 索引里查一次，所以执行了 <b>40 轮</b>（loops=40），每轮平均 3 行，共约 <b>120 行</b>。</li>
+      <li>顶层：估计 rows=8，实测 120，说明估计偏差很大。估计和实测要分开说。</li>
+      <li>这个结构就是 index nested loop join（下面第 7 点）。</li>
+    </ul>
+  </div>
+
+  <h3>6. Bitmap Index Scan → Bitmap Heap Scan</h3>
+  <div class="why"><b>先弄懂</b>
+    <pre>Bitmap Heap Scan on orders
+  -&gt; Bitmap Index Scan on orders_customer_idx   (customer_id BETWEEN 40 AND 45)</pre>
+    <p>这是两步走的折中方案（命中不多也不少时常见）：</p>
+    <ol>
+      <li><b>Bitmap Index Scan</b>（下层，先执行）：在索引里把所有匹配行的<b>位置</b>先收集起来，按页号排好。它只给位置，不取行。</li>
+      <li><b>Bitmap Heap Scan</b>（上层）：按页号顺序去表（heap）里把行取出来。同一页上的好几行只读这一页一次，避免乱跳。</li>
+    </ol>
+  </div>
+
+  <h3>7. 四种连接算法（你纸上有表，这里讲为什么）</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>逻辑上的 JOIN 只规定“哪些行配对”；物理上怎么找出这些配对，有四种做法。<b>四种做法得到的结果行完全一样</b>（重复的也一样多），只是快慢和输出顺序不同。</p>
+    <p>例子：R(sid) 有 3 行，S(sid) 有 4 行，按 R.sid = S.sid 连接。</p>
+    <div class="tw"><table>
+      <tr><th>算法</th><th>怎么做</th><th>什么时候好</th></tr>
+      <tr><td>Nested loop</td><td>拿 R 的每一行，把 S 从头到尾扫一遍比较。3 × 4 = 12 次比较，一般是 m × n</td><td>有一边很小</td></tr>
+      <tr><td>Index nested loop</td><td>拿 R 的每一行，用 S.sid 上的<b>索引</b>直接查匹配行，不扫整个 S。外层循环还在；索引不唯一时返回全部匹配</td><td>外层行少，内层大且连接键上有索引</td></tr>
+      <tr><td>Hash join</td><td>先把一边（通常较小的）按 sid 放进临时哈希表（build），再拿另一边每行算哈希去对应桶里找（probe）。同桶还要真比一下 sid 是否相等。只能用于等值连接；哈希表是临时建的，不需要事先有索引</td><td>两边都大、都没排序</td></tr>
+      <tr><td>Merge join</td><td>两边都按 sid 排好序，两个指针同时往前走，谁小谁前进，相等就输出（相等的一组要全部组合）</td><td>两边已经有序（或排序很便宜）</td></tr>
+    </table></div>
+  </div>
+
+  <div class="ex"><b>例：连接行数怎么算</b>
+    <p>R.sid = [1, 1, 2]，S.sid = [1, 1, 1, 3]。sid=1 左边 2 次、右边 3 次，配出 2 × 3 = 6 行；2 和 3 配不上。结果 <b>6 行</b>，四种算法都是这 6 行。</p>
+  </div>
+
+  <div class="sheetline">PK = UNIQUE + NOT NULL → 自动唯一 B-tree，不用再建<br>B-tree 有序：= / 范围 / 排序；Hash 分桶：只能 =<br>命中少→索引；命中多→Seq Scan；有索引≠一定用<br>每个索引占空间，INSERT 要维护所有索引<br>EXPLAIN 估计 cost/rows；ANALYZE 实跑 actual；总行=rows×loops<br>Bitmap Index Scan 收集位置 → Bitmap Heap Scan 按页取行<br>各连接算法结果行相同、顺序可不同；hash 同桶仍比键；merge 前两边同序</div>
 
   <details><summary>课堂原题 1：建了主键之后已经有什么索引？</summary><div>
     <pre>CREATE TABLE Students (id integer PRIMARY KEY, stype text);</pre>
-    <p>没执行过任何 CREATE INDEX。PostgreSQL 建了什么？</p>
+    <p>没执行过 CREATE INDEX。PostgreSQL 建了什么？</p>
     <ol><li>没有索引</li><li>id 上的 Hash 索引</li><li>id 上的唯一 B-tree 索引</li><li>stype 上的 B-tree 索引</li></ol>
-    <p class="ans">答案 C。主键自动配唯一 B-tree，再在 id 上建普通索引是多余的。</p>
+    <p class="ans">答案 C。</p>
   </div></details>
   <details><summary>课堂原题 2：哪种索引支持范围查询？</summary><div>
-    <p><code>WHERE customer_id BETWEEN 40 AND 45</code>，customer_id 上哪种索引能支持这个范围查找？</p>
+    <p><code>WHERE customer_id BETWEEN 40 AND 45</code>，哪种索引能支持这个范围查找？</p>
     <ol><li>只有 B-tree</li><li>只有 Hash</li><li>两者都行</li><li>都不行</li></ol>
-    <p class="ans">答案 A。B-tree 有序可以找区间；Hash 只能做等值。注意题目问的是“能力”，不是“规划器一定会选”。</p>
+    <p class="ans">答案 A。题目问的是“能力”，不是“规划器一定会选”。</p>
   </div></details>
-  <details><summary>课堂原题 3：插入一行要做什么？</summary><div>
-    <p>orders 上有 id（主键）、customer_id、status 三个索引，插入一个合法新订单。需要做哪些工作？</p>
+  <details><summary>课堂原题 3：两个查询比较</summary><div>
+    <p>10 万行，customer_id 和 status 上都有 B-tree。customer_id = 42 命中 10 行，status = 'pending' 命中 8 万行。哪个说法最有依据？</p>
+    <ol><li>都是等值，所以都必须用索引</li><li>status 返回行多，所以必须用索引</li><li>customer 查询一定正好快 8000 倍</li><li>取行少可能适合索引，取行多可能适合顺序扫描</li></ol>
+    <p class="ans">答案 D。</p>
+  </div></details>
+  <details><summary>课堂原题 4：插入一行要做什么？</summary><div>
+    <p>orders 上有 id（主键）、customer_id、status 三个索引，插入一个合法新订单。</p>
     <ol><li>存这一行，并维护全部三个索引；索引也占空间</li><li>存这一行，等以后有 SELECT 用到再更新索引</li><li>只维护 id 索引，查询前重建另两个</li><li>只存进索引，表里不用存</li></ol>
     <p class="ans">答案 A。</p>
   </div></details>
-  <details><summary>课堂原题 4：hash join 同一个桶算匹配吗？</summary><div>
-    <p>按 h(sid) = sid % 10 把 R 建成哈希桶，桶 8 里有 sid=28 和 sid=58 两行。探测行 S(sid=28, bid=103) 匹配 R 的哪些行？</p>
-    <ol><li>只有 sid=28 那行</li><li>两行都匹配，因为在同一个桶</li><li>都不匹配，因为桶里有冲突</li><li>桶里排第一的那行</li></ol>
-    <p class="ans">答案 A。桶只是缩小候选范围，还要真的比较 28 = 28（真）、28 = 58（假）。</p>
+  <details><summary>课堂原题 5：不同连接算法会改变结果吗？</summary><div>
+    <ol><li>同样的行，顺序也完全一样</li><li>同样的匹配行，但顺序可能不同</li><li>每个不同的 sid 只输出一行</li><li>不同算法得到不同的匹配行</li></ol>
+    <p class="ans">答案 B。没有 ORDER BY 时顺序不保证。</p>
   </div></details>
-  <details><summary>课堂原题 5：index nested loop 里的索引替代了什么？</summary><div>
-    <p>Sailors R 是外层，Reserves S 是内层，<code>CREATE INDEX ON Reserves(sid)</code>，S.sid 可能重复。</p>
-    <ol><li>去掉了对 Sailors 的循环</li><li>让 Reserves.sid 变唯一</li><li>不再扫描整个 S，而是找出所有匹配的 S 行</li><li>只返回第一个匹配的 S 行</li></ol>
-    <p class="ans">答案 C。外层循环还在；非唯一索引会返回所有匹配行。</p>
+  <details><summary>课堂原题 6：hash join 同一个桶算匹配吗？</summary><div>
+    <p>h(sid) = sid % 10，桶 8 里有 R 的 sid=28 和 sid=58。探测行 S(sid=28) 匹配哪些？</p>
+    <ol><li>只有 sid=28</li><li>两行都匹配，因为在同一个桶</li><li>都不匹配，因为有冲突</li><li>桶里第一行</li></ol>
+    <p class="ans">答案 A。桶只缩小候选，还要真比 28 = 28 ✓、28 = 58 ✗。</p>
   </div></details>
-  <details><summary>课堂原题 6：merge join 前必须准备什么？</summary><div>
-    <p>用双指针方法按 R.sid = S.sid 合并，但两边目前都不是按 sid 排序的。</p>
-    <ol><li>去掉所有重复的 sid</li><li>两边各建 Hash 索引</li><li>只排一边就行</li><li>两边都按同一个 sid 顺序排好</li></ol>
-    <p class="ans">答案 D。排序是额外开销；重复键也要保留所有组合。</p>
+  <details><summary>课堂原题 7：index nested loop 里的索引替代了什么？</summary><div>
+    <ol><li>去掉了对外层 Sailors 的循环</li><li>让 Reserves.sid 变唯一</li><li>不再扫描整个 S，而是找出所有匹配的 S 行</li><li>只返回第一个匹配的 S 行</li></ol>
+    <p class="ans">答案 C。</p>
+  </div></details>
+  <details><summary>课堂原题 8：merge join 前必须准备什么？</summary><div>
+    <ol><li>去掉重复 sid</li><li>两边各建 Hash 索引</li><li>只排一边</li><li>两边都按同一个 sid 顺序排好</li></ol>
+    <p class="ans">答案 D。</p>
   </div></details>
 </div>
 </section>
@@ -237,58 +311,76 @@ SET totSal = totSal + COALESCE(NEW.salary, 0) WHERE id = NEW.dept;</pre>
 <section class="band sec" id="tx">
 <div class="wrap">
   <h2>★ 事务（W11）</h2>
-  <h3>要抄的规则</h3>
-  <ul>
-    <li>ACID 每个字母对应一种故障，题目会给场景让你选是违反了哪一个（见下表）。</li>
-    <li>冲突 = <b>不同事务</b> + <b>同一数据项</b> + <b>至少一个写</b>。读读不冲突；同一事务内的操作不算。</li>
-    <li>CSR ⇒ VSR，反过来不成立。VSR 但不是 CSR ⇒ 一定有盲写（没读就写）。有盲写也不保证 VSR。</li>
-    <li>优先图有环 ⇒ 不是 CSR；但调度仍然可能是 VSR，也就仍然可能可串行。</li>
-  </ul>
 
-  <div class="ex"><b>例 1：ACID 判定（课堂原题 W11-C01 Q2）</b>
+  <h3>1. 事务是什么、ACID 各管什么</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>事务 = 一组必须当成一个整体的操作。经典例子是转账：从 A 扣 50，给 B 加 50，两步必须一起成功或一起失败。</p>
+    <pre>BEGIN;
+UPDATE accounts SET balance = balance - 50 WHERE id = 'A';
+UPDATE accounts SET balance = balance + 50 WHERE id = 'B';
+COMMIT;      -- 提交：两步一起生效；换成 ROLLBACK 就两步一起撤销</pre>
     <div class="tw"><table>
-      <tr><th>发生了什么</th><th>违反</th><th>为什么</th></tr>
-      <tr><td>转账已提交，服务器崩溃，恢复后两个余额的修改都没了</td><td>D 持久性</td><td>已提交的结果必须保留</td></tr>
-      <tr><td>转账中止了，Alice 少了 50，Bob 没收到</td><td>A 原子性</td><td>要么全做要么全不做，扣款应被撤销</td></tr>
-      <tr><td>T2 用 READ COMMITTED，却读到 T1 未提交的新余额</td><td>I 隔离性</td><td>不该看到别人未提交的中间状态</td></tr>
-      <tr><td>有 CHECK (balance &gt;= 0)，事务却提交了 −10</td><td>C 一致性</td><td>提交后违反了约束</td></tr>
+      <tr><th>字母</th><th>意思</th><th>违反时的样子</th></tr>
+      <tr><td>A 原子性</td><td>要么全做，要么全不做</td><td>转账中止了，A 被扣了 50，B 却没收到</td></tr>
+      <tr><td>C 一致性</td><td>事务前后都满足约束和业务规则</td><td>有 CHECK (balance &gt;= 0)，却提交出了 −10</td></tr>
+      <tr><td>I 隔离性</td><td>并发的事务互不看到对方未完成的中间状态</td><td>T2 读到了 T1 还没提交的新余额</td></tr>
+      <tr><td>D 持久性</td><td>提交了就永久保存，崩溃也不丢</td><td>已提交，服务器崩溃，恢复后修改没了</td></tr>
     </table></div>
   </div>
 
-  <div class="ex"><b>例 2：ROLLBACK 之后读到什么</b>
-    <pre>-- 初始 A = 1000, B = 200
-BEGIN;
-UPDATE accounts SET balance = balance - 50 WHERE id = 1;
-UPDATE accounts SET balance = balance + 50 WHERE id = 2;
-ROLLBACK;</pre>
-    <p>新连接读到 <b>(1000, 200)</b>：两条 UPDATE 都执行了，但没提交就回滚，全部撤销。如果最后是 COMMIT，才会读到 (950, 250)。</p>
+  <div class="ex"><b>例：ROLLBACK 之后读到什么</b>
+    <p>A = 1000，B = 200。BEGIN → A 减 50 → B 加 50 → ROLLBACK。新连接读到 <b>(1000, 200)</b>：两条 UPDATE 都执行过，但没提交就回滚，全部撤销。换成 COMMIT 才读到 (950, 250)。</p>
   </div>
 
-  <div class="ex"><b>例 3：丢失更新</b>
-    <p>余额初值 100。T1 读到 100，算出 100+20=120；T2 也读到 100，算出 100−10=90。T1 写 120，T2 再写 90，最终 <b>90</b>，T1 的 +20 丢了，正确应该是 110。原因是两边都“按旧读数写一个常量”；如果写成 <code>balance = balance + 20</code> 由数据库按当前值改，就不会丢。</p>
+  <div class="ex"><b>例：丢失更新</b>
+    <p>余额 100。T1 读到 100，算出 120；T2 也读到 100，算出 90。T1 写 120，T2 再写 90，最终 <b>90</b>，T1 的 +20 被覆盖丢了，正确应是 110。原因是两边“按旧读数写一个常量”；写成 <code>balance = balance + 20</code> 让数据库按当前值改就不会丢。</p>
   </div>
 
-  <div class="ex"><b>例 4：盲写让调度“非 CSR 但可串行”（课堂原题 W11-C02 Q4）</b>
-    <p>S = W1(X=10), W2(X=20), W1(X=30)。冲突：W1→W2 给出 T1→T2，W2→W1 给出 T2→T1，有环，<b>不是 CSR</b>。</p>
-    <p>但和串行 T2,T1 比：没有读，只看最终写者，S 里最后写 X 的是 T1，T2,T1 里最后也是 T1，所以 S 是 <b>VSR</b>，仍可串行。W2 就是盲写。</p>
+  <h3>2. 调度、冲突、优先图</h3>
+  <div class="why"><b>先弄懂</b>
+    <p><b>调度（schedule）</b>：多个事务的操作交错执行的顺序，比如 r1(X) w2(X) w1(X)，r = 读，w = 写，数字是事务号。</p>
+    <p><b>串行调度</b>：一个事务全部做完再做下一个，肯定安全。我们想知道：一个交错的调度，结果是否和某个串行顺序一样？一样就叫<b>可串行化</b>。</p>
+    <p><b>冲突</b>：两个操作交换先后顺序<b>可能改变结果</b>，就叫冲突。条件是同时满足三条：</p>
+    <ol><li>属于<b>不同事务</b>（同一事务内部的顺序本来就固定）；</li><li>访问<b>同一个数据项</b>（X 和 Y 互不影响）；</li><li><b>至少一个是写</b>（两个读交换顺序，读到的还是同一个值）。</li></ol>
+    <p><b>优先图</b>：每个事务一个点。每找到一对冲突，从<b>先执行的那个事务</b>画一条箭头指向后执行的那个。图里<b>没有环</b> ⇒ 冲突可串行（CSR），按拓扑序就是等价的串行顺序；<b>有环</b> ⇒ 不是 CSR。</p>
   </div>
+
+  <h3>3. 视图可串行（VSR）和盲写</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>CSR 的要求比较严。VSR 只要求“每个人看到的东西一样、最后留下的东西一样”，具体三条，和某个串行顺序比：</p>
+    <ol><li><b>读初值</b>：原调度里读初始值的那次读，串行里也读初始值；</li><li><b>读自谁</b>：原调度里读到某个事务写的值，串行里也读那个事务写的值；</li><li><b>最终写者</b>：每个数据项最后是谁写的，两边一样。</li></ol>
+    <p><b>盲写</b>：一个事务没读 X 就直接写 X。</p>
+    <p>关系：CSR ⇒ VSR（反过来不成立）。一个调度如果是 VSR 但不是 CSR，它一定含有盲写。但有盲写也不保证 VSR。</p>
+  </div>
+
+  <div class="ex"><b>例：盲写让“有环”的调度仍然可串行（W11-C02 Q4）</b>
+    <p>S = W1(X=10), W2(X=20), W1(X=30)。冲突：W1 在 W2 前 → T1→T2；W2 在第二个 W1 前 → T2→T1。有环，<b>不是 CSR</b>。</p>
+    <p>和串行 T2, T1 比：没有读，只比最终写者，S 最后写 X 的是 T1，T2,T1 最后也是 T1 → 是 <b>VSR</b>，所以仍可串行。T2 是盲写。</p>
+  </div>
+
+  <div class="sheetline">A 全做或全不做 / C 约束不破 / I 看不到未提交 / D 提交后崩溃不丢<br>冲突 = 不同事务 + 同一项 + 至少一个写<br>CSR ⇒ VSR；VSR 非 CSR ⇒ 必有盲写；有盲写≠VSR<br>有环只说明非 CSR，仍可能 VSR</div>
 
   <details><summary>课堂原题：哪一对操作冲突？</summary><div>
     <ol><li>R1(X), R2(X)</li><li>W1(X), R2(Y)</li><li>R1(X), W2(X)</li><li>R1(X), W1(X)，都在 T1 内</li></ol>
-    <p class="ans">答案 C。A 读读，B 不同数据项，D 同一事务。</p>
+    <p class="ans">答案 C。A 读读；B 不同数据项；D 同一事务。</p>
   </div></details>
   <details><summary>课堂原题：R1(X), W1(X), R2(X) 的优先图？</summary><div>
     <ol><li>没有边</li><li>只有 T1 → T2</li><li>只有 T2 → T1</li><li>两条都有</li></ol>
-    <p class="ans">答案 B。冲突对只有 W1(X) 在 R2(X) 之前（WR），R1 和 R2 都是读不冲突。</p>
+    <p class="ans">答案 B。只有 W1(X) 在 R2(X) 前这一对冲突。</p>
+  </div></details>
+  <details><summary>课堂原题：图有环说明什么？</summary><div>
+    <p>S = R1(X), R2(X), W1(X), W2(X)，图有 T1→T2 和 T2→T1。</p>
+    <ol><li>S 不是冲突可串行的</li><li>S 一定冲突等价于 T1, T2</li><li>都访问 X，所以 S 是串行的</li><li>含写的调度都不可能可串行</li></ol>
+    <p class="ans">答案 A。</p>
   </div></details>
   <details><summary>课堂原题：哪个蕴含关系总成立？</summary><div>
     <ol><li>冲突可串行 ⇒ 视图可串行</li><li>视图可串行 ⇒ 冲突可串行</li><li>非串行 ⇒ 不是视图可串行</li><li>最终值相等 ⇒ 视图等价</li></ol>
     <p class="ans">答案 A。</p>
   </div></details>
   <details><summary>课堂原题：盲写能保证视图可串行吗？</summary><div>
-    <p>T1 = r1(X), w1(X)；T2 = w2(X)（盲写）。S = r1(X), w2(X), w1(X)。</p>
-    <ol><li>有盲写的调度都是视图可串行的</li><li>只有三个操作，所以 S 是串行的</li><li>两种串行序都不能同时保持 r1 读初值和 T1 最后写</li><li>读写对永远不产生边</li></ol>
-    <p class="ans">答案 C。T1,T2：最后写者变成 T2 ✗；T2,T1：r1 读的是 T2 写的值，不是初值 ✗。所以 S 不是 VSR。</p>
+    <p>T1 = r1(X), w1(X)；T2 = w2(X)。S = r1(X), w2(X), w1(X)。</p>
+    <ol><li>有盲写的调度都是视图可串行的</li><li>只有三个操作，所以串行</li><li>两种串行序都不能同时保持 r1 读初值和 T1 最后写</li><li>读写对永远不产生边</li></ol>
+    <p class="ans">答案 C。T1,T2：最终写者成了 T2 ✗；T2,T1：r1 读到 T2 的值而不是初值 ✗。</p>
   </div></details>
 </div>
 </section>
@@ -297,53 +389,91 @@ ROLLBACK;</pre>
 <section class="band alt sec" id="mvcc">
 <div class="wrap">
   <h2>★ MVCC（W12）</h2>
-  <p class="lead">你纸上完全没有这一块。复习课 p19、p24 都列了，W12-C01 有 7 道课堂题。</p>
-  <h3>要抄的规则</h3>
-  <ul>
-    <li>xmin = 创建这个版本的事务号；xmax = 删除或替换它的事务号，0 表示还没被删。</li>
-    <li>INSERT：新建一个版本，xmin = 自己，xmax = 0。</li>
-    <li>UPDATE：旧版本 xmax 填自己；<b>另建</b>一个新版本，xmin = 自己。</li>
-    <li>DELETE：只把 xmax 填成自己，行还在页上，不会被物理删除。</li>
-    <li>可见规则：xmin 已提交，并且 xmax 是 0、未提交或已回滚。</li>
-    <li>Read Committed：每条语句开始时取快照；正在跑的语句看不到中途别人新提交的；自己未提交的写自己看得到。</li>
-    <li>VACUUM：没有任何快照还需要旧版本时才回收，不改变查询结果。</li>
-  </ul>
+  <p class="lead">你纸上完全没有。复习课 p19、p24 都列了，W12-C01 有 7 道课堂题。</p>
 
-  <div class="ex"><b>例 1：一行数据的一生</b>
+  <h3>1. 为什么要多版本</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>问题：W1 正在读余额，W2 同时在改余额。如果只存一份数据，要么读的人等写的人，要么读到改了一半的东西。</p>
+    <p>PostgreSQL 的办法：<b>改数据时不覆盖旧的，而是新写一个版本</b>。读的人按自己开始的时刻去看“那时候已经提交的版本”，写的人写新版本，<b>互不阻塞</b>。这就叫 MVCC（多版本并发控制）。</p>
+  </div>
+
+  <h3>2. xmin 和 xmax</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>每个版本身上贴两个标签：</p>
+    <ul>
+      <li><b>xmin</b>：哪个事务<b>创建</b>了这个版本（出生证）。</li>
+      <li><b>xmax</b>：哪个事务<b>删除或替换</b>了这个版本（死亡证）；0 表示还活着。</li>
+    </ul>
     <div class="tw"><table>
-      <tr><th>操作</th><th>页上存的版本 (ID, value, xmin, xmax)</th><th>新 SELECT 看到</th></tr>
+      <tr><th>操作（事务号 T）</th><th>对页面做了什么</th></tr>
+      <tr><td>INSERT</td><td>新建一个版本：xmin = T，xmax = 0</td></tr>
+      <tr><td>UPDATE</td><td>旧版本 xmax 填 T（标记死亡）；<b>另外新建</b>一个版本 xmin = T，xmax = 0</td></tr>
+      <tr><td>DELETE</td><td>只把旧版本的 xmax 填 T，行还留在页上，不物理删除</td></tr>
+    </table></div>
+  </div>
+
+  <div class="ex"><b>例：一行数据的一生</b>
+    <div class="tw"><table>
+      <tr><th>操作</th><th>页上的版本 (ID, value, xmin, xmax)</th><th>新 SELECT 看到</th></tr>
       <tr><td>事务 100 INSERT 'A' 并提交</td><td>(1, 'A', 100, 0)</td><td>'A'</td></tr>
       <tr><td>事务 200 UPDATE 成 'B' 并提交</td><td>(1, 'A', 100, <b>200</b>)<br>(1, 'B', <b>200</b>, 0)</td><td>'B'</td></tr>
       <tr><td>事务 300 DELETE 并提交</td><td>(1, 'A', 100, 200)<br>(1, 'B', 200, <b>300</b>)</td><td>没有这一行</td></tr>
-      <tr><td>VACUUM，且没有旧快照了</td><td>两个旧版本都被回收</td><td>没有这一行</td></tr>
+      <tr><td>VACUUM，且没有旧快照要用</td><td>旧版本被回收</td><td>没有这一行</td></tr>
     </table></div>
-    <p>易错：DELETE 后版本还在页上（不是 'deleted' 新版本，也不是直接消失）；但因为 300 已提交，新 SELECT 看不到它，跟 VACUUM 跑没跑无关。</p>
+    <p>易错：DELETE 后版本还在页上，不会生成一个 'deleted' 版本，也不是马上消失。新 SELECT 看不到它，是因为删除它的 300 已提交，跟 VACUUM 跑没跑无关。</p>
   </div>
 
-  <div class="ex"><b>例 2：两个会话读到的余额</b>
+  <h3>3. 快照和可见规则</h3>
+  <div class="why"><b>先弄懂</b>
+    <p><b>快照</b>：一条语句开始时，数据库记下“此刻哪些事务已经提交了”。这条语句整个执行期间都按这张快照判断能看到什么。</p>
+    <p><b>可见规则</b>：一个版本能看到，当且仅当</p>
+    <ol><li>创建它的事务（xmin）在快照时<b>已提交</b>；并且</li><li>删除它的事务（xmax）是 0、或<b>还没提交</b>、或<b>已回滚</b>（也就是删除还没生效）。</li></ol>
+    <p>另外：自己事务里写的东西，自己总是看得到。</p>
+    <p><b>Read Committed</b>（PostgreSQL 默认级别）：<b>每条语句</b>开始时取一张新快照。所以同一事务里，下一条 SELECT 能看到别人刚提交的；但一条已经在跑的 SELECT 看不到中途别人提交的。</p>
+  </div>
+
+  <div class="ex"><b>例：两个会话读到的余额</b>
     <div class="tw"><table>
       <tr><th>时间</th><th>W2</th><th>W1</th><th>W1 读到</th></tr>
-      <tr><td>t1</td><td>BEGIN; UPDATE 余额 1000 → 800（未提交）</td><td></td><td></td></tr>
-      <tr><td>t2</td><td>SELECT（自己读）→ 800</td><td>开始一条很长的 SELECT</td><td>1000（800 未提交，不可见）</td></tr>
-      <tr><td>t3</td><td>COMMIT</td><td>那条长 SELECT 还在跑</td><td>仍是 1000（快照在 t2 取的）</td></tr>
+      <tr><td>t1</td><td>BEGIN; 余额 1000 → 800（未提交）</td><td></td><td></td></tr>
+      <tr><td>t2</td><td>自己 SELECT → 800</td><td>开始一条很长的 SELECT</td><td>1000（800 未提交，不可见）</td></tr>
+      <tr><td>t3</td><td>COMMIT</td><td>那条长 SELECT 还在跑</td><td>仍是 1000（快照在 t2 定了）</td></tr>
       <tr><td>t4</td><td></td><td>发起一条新 SELECT</td><td>800（新快照，800 已提交）</td></tr>
     </table></div>
-    <p>如果 t3 改成 ROLLBACK，t4 的新 SELECT 读到 1000。</p>
-    <p>答题模板：“W2 的 800 未提交，所以 W1 看到已提交的 1000。”先说规则，再代数字。</p>
+    <p>如果 t3 改成 ROLLBACK，t4 读到 1000。答题模板：“W2 的 800 未提交，所以 W1 看到已提交的 1000。”</p>
   </div>
 
-  <div class="ex"><b>例 3：VACUUM 什么时候能回收</b>
-    <p>版本 (xmin=790, xmax=792) 被 (792, 0) 替换，792 已提交。但有一条更早开始的 SELECT 还在跑，它的快照早于 792 提交。此时<b>不能</b>回收旧版本，因为那条 SELECT 还需要看它。等那条 SELECT 结束、没有快照再需要它，VACUUM 才能回收。</p>
+  <h3>4. VACUUM 和 COUNT(*)</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>死掉的旧版本还占着空间。<b>VACUUM</b> 负责回收，但只能回收<b>已经没有任何快照还需要看</b>的版本。它只是清理空间，<b>不改变</b>任何查询看到的结果。</p>
+    <p><b>COUNT(*)</b> 数的是<b>当前快照可见</b>的行，不是页上存了多少个版本。两个会话在不同时刻（快照不同）数出不同结果，可以都是对的。</p>
+  </div>
+  <div class="ex"><b>例：什么时候能回收</b>
+    <p>版本 (790, 792) 被 (792, 0) 替换，792 已提交。但有一条更早开始的 SELECT 还在跑，它的快照里 792 还没提交，它还需要看旧版本 → 现在<b>不能</b>回收；等它结束才行。</p>
   </div>
 
-  <details><summary>课堂原题：两个 COUNT(*) 结果为什么都对？</summary><div>
-    <p>W1、W2 都是 Read Committed。W2 插入 Cara 并提交。W1 在提交前开始 COUNT(*) 得 2；W2 提交后 COUNT 得 3。</p>
-    <ol><li>某个会话数到了未提交或已回滚的插入</li><li>每次 COUNT 数的是自己语句快照可见的已提交行</li><li>COUNT(*) 有缓存，一方用了旧值</li><li>两个会话扫了不同的索引</li></ol>
+  <div class="sheetline">INSERT: (xmin=T, 0)；UPDATE: 旧 xmax=T + 新 (T, 0)；DELETE: 只标 xmax=T<br>可见：xmin 已提交 且 xmax 为 0/未提交/回滚<br>Read Committed：每条语句开始取快照；跑着的语句不变；看得到自己的写<br>VACUUM：无快照需要才回收，不改结果<br>COUNT(*) 数快照可见行</div>
+
+  <details><summary>课堂原题：UPDATE 后页上是什么？</summary><div>
+    <p>已提交版本 (1, 'A', xmin=100, xmax=0)。事务 200 改成 'B' 并提交。</p>
+    <ol><li>只有 (1,'A',100,200)</li><li>只有 (1,'B',200,0)</li><li>(1,'A',100,0) 和 (1,'B',200,200)</li><li>(1,'A',100,200) 和 (1,'B',200,0)</li></ol>
+    <p class="ans">答案 D。</p>
+  </div></details>
+  <details><summary>课堂原题：DELETE 提交后新 SELECT 看到什么？</summary><div>
+    <p>页上剩 (xmin=200, xmax=300) 'B'，300 的删除已提交。</p>
+    <ol><li>'B'，因为版本还存着</li><li>'deleted'，因为 xmax 非零</li><li>没有这一行，因为 300 的删除已提交</li><li>'B'，因为 VACUUM 还没跑</li></ol>
+    <p class="ans">答案 C。</p>
+  </div></details>
+  <details><summary>课堂原题：VACUUM 什么时候能回收？</summary><div>
+    <ol><li>792 一提交就能</li><li>更早的 SELECT 结束、没有快照再需要它之后</li><li>重写整个表文件之后</li><li>autovacuum 下次启动时，不管快照</li></ol>
+    <p class="ans">答案 B。</p>
+  </div></details>
+  <details><summary>课堂原题：两个 COUNT(*) 为什么都对？</summary><div>
+    <ol><li>某个会话数到了未提交或回滚的插入</li><li>每次 COUNT 数的是自己语句快照可见的已提交行</li><li>COUNT(*) 有缓存</li><li>扫了不同的索引</li></ol>
     <p class="ans">答案 B。</p>
   </div></details>
   <details><summary>课堂原题：哪条规则决定版本可见？</summary><div>
-    <p>页上有 (xmin=200, xmax=300) 'B'，200 已提交，300 状态不确定。</p>
-    <ol><li>xmin 已提交，且 xmax 是 0、未提交或已回滚时可见</li><li>xmin 和 xmax 都提交了才可见</li><li>VACUUM 处理过才可见</li><li>xmin 或 xmax 是读者自己的事务就可见</li></ol>
+    <ol><li>xmin 已提交，且 xmax 为 0、未提交或已回滚</li><li>xmin 和 xmax 都提交了</li><li>VACUUM 处理过</li><li>xmin 或 xmax 是读者自己的事务</li></ol>
     <p class="ans">答案 A。</p>
   </div></details>
 </div>
@@ -354,62 +484,99 @@ ROLLBACK;</pre>
 <div class="wrap">
   <h2>★ 向量检索与 RAG（W12）</h2>
   <p class="lead">你纸上完全没有。复习课 p20、p24 都列了，公告也说单选包含向量数据库和 RAG。</p>
-  <h3>要抄的规则</h3>
-  <ul>
-    <li>问“最相似”用向量检索；精确关键词、ID、错误码（如 23505）用倒排索引（BM25）。实际系统常两种都跑，再合并排名。</li>
-    <li>pgvector：<code>ORDER BY embedding &lt;-&gt; '[1,1]' LIMIT k</code>。<code>&lt;-&gt;</code> 是欧氏距离，<b>距离越小越靠前</b>（升序）。不建索引时结果是精确的。</li>
-    <li>IVF：先把向量聚成若干 list，查询只扫最近的 nprobe 个 list。nprobe 越大，recall 越高，越慢。</li>
-    <li>HNSW：多层图，上层稀疏长跳，下层（第 0 层）包含所有向量。只访问一小部分向量（演示里约 1%），结果是近似的，recall 可能低于 100%。参数 m、ef_construction、ef_search。</li>
-    <li>重排（cross-encoder 或 LLM）：把问题和每个候选一起读，给相关度分，<b>只能重排 top-k</b>，找不回第一轮漏掉的段落。</li>
-    <li>LLM 在 RAG 中的作用：根据放进 prompt 的段落写答案并引用。把文本变成向量是嵌入模型的事。</li>
-  </ul>
 
-  <div class="ex"><b>例 1：按距离排 top-k（课件原例）</b>
-    <p>问题向量 Q = (1,1)。三段文本：D1 = (4,1)，D2 = (1,2)，D3 = (4,5)。</p>
+  <h3>1. 向量、距离、top-k</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>普通 SQL 回答“精确”的问题（id = 42）。但“哪段文字和我的问题<b>意思最接近</b>”，SQL 的等号做不到。</p>
+    <p>做法：用一个<b>嵌入模型（embedding model）</b>把每段文字变成一串数字（向量），意思相近的文字，向量在空间里也靠得近。问题也用<b>同一个</b>模型变成向量。然后算问题向量到每段文字向量的<b>距离</b>，距离越小越相关。取最近的 k 个，叫 <b>top-k</b>。</p>
+  </div>
+  <div class="ex"><b>例：按距离排名（课件原例）</b>
+    <p>问题 Q = (1,1)；D1 = (4,1)，D2 = (1,2)，D3 = (4,5)。用欧氏距离 √(横差² + 纵差²)：</p>
     <div class="tw"><table>
-      <tr><th>段落</th><th>横差、纵差</th><th>欧氏距离</th><th>排名</th></tr>
-      <tr><td>D2</td><td>0, 1</td><td>√(0+1) = 1</td><td>1</td></tr>
-      <tr><td>D1</td><td>3, 0</td><td>√(9+0) = 3</td><td>2</td></tr>
-      <tr><td>D3</td><td>3, 4</td><td>√(9+16) = 5</td><td>3</td></tr>
+      <tr><th>段落</th><th>横差、纵差</th><th>距离</th><th>排名</th></tr>
+      <tr><td>D2</td><td>0, 1</td><td>√1 = 1</td><td>1</td></tr>
+      <tr><td>D1</td><td>3, 0</td><td>√9 = 3</td><td>2</td></tr>
+      <tr><td>D3</td><td>3, 4</td><td>√25 = 5</td><td>3</td></tr>
     </table></div>
-    <p>k = 2 返回 <b>D2, D1</b>。k 改成 1 只返回 D2；改 k 不改变排名，只改变截取多少个。</p>
+    <p>k = 2 返回 <b>D2, D1</b>。改 k 只改截几个，不改排名。</p>
   </div>
 
-  <div class="ex"><b>例 2：重排能做什么、不能做什么</b>
-    <p>第一轮向量检索 top-3 返回 D1、D2、D3，交叉编码器打分 D2 0.91、D1 0.22、D3 0.05，重排后顺序变成 D2、D1、D3。<b>集合不变，只改顺序。</b></p>
-    <p>如果真正有答案的是 D4，但第一轮只召回了 D1、D2、D3，重排怎么排都找不到 D4。这时要修的是切块或检索。</p>
+  <h3>2. pgvector：在 PostgreSQL 里做</h3>
+  <pre>CREATE EXTENSION vector;
+CREATE TABLE notes (id text PRIMARY KEY, body text, embedding vector(2));
+
+SELECT id, body FROM notes
+ORDER BY embedding &lt;-&gt; '[1,1]'::vector     -- &lt;-&gt; 是欧氏距离
+LIMIT 2;                                    -- 结果 D2, D1</pre>
+  <p>ORDER BY 默认升序，距离小的在前，正是我们要的。<b>不建向量索引时，它会和每一行比，结果是精确的。</b></p>
+
+  <h3>3. 近似最近邻：IVF 和 HNSW</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>100 万段文字时，每次都和所有向量比太慢。<b>近似最近邻（ANN）</b>索引只看一小部分向量，换来速度，代价是<b>可能漏掉真正最近的</b>。“找回了多少真正最近的”叫 <b>recall</b>，可能低于 100%。</p>
+    <ul>
+      <li><b>IVF</b>：先把所有向量聚成若干组（list），每组有个中心。查询时先找离问题最近的几个中心，只扫这几组（个数叫 <b>nprobe</b>）。nprobe 越大，看的越多，recall 越高，也越慢。</li>
+      <li><b>HNSW</b>：建一个多层的图。上层点少、连线长，用来大步跳；最底层（第 0 层）包含所有向量。查询从顶层进入，一层层往下走，越走越接近答案。演示里 17,125 个向量只访问了 177 个（约 1%）。参数 m、ef_construction、ef_search 用来调速度和准确度。</li>
+    </ul>
   </div>
 
-  <div class="ex"><b>例 3：切块好坏</b>
-    <p>好块：“James Potter was Harry’s father.”，主语和关系都在，单独就能回答“谁是 Harry 的父亲”。</p>
-    <p>坏块：“was Harry’s father”，主语被切掉了，回答不了。</p>
-    <p>最佳做法：按句子或段落边界切 + 相邻块适度重叠 + 每块自足。固定 token 数硬切、每句一块、大量重叠都不是最佳答案。</p>
+  <h3>4. 关键词检索 vs 向量检索</h3>
+  <div class="why"><b>先弄懂</b>
+    <p><b>倒排索引 / BM25</b>：按词查，“词 → 包含它的文档列表”。精确词、ID、错误码（比如 psycopg2、23505）要它，向量可能找不准。</p>
+    <p><b>向量检索</b>：按意思查，问题里用“database”，文档里写的是“PostgreSQL”，向量也能找到。</p>
+    <p>实际系统常两种都跑，再把两个排名合并。</p>
   </div>
 
-  <div class="ex"><b>例 4：RAG 答错了，错在哪一步（课件 W12-C02 p22）</b>
+  <h3>5. 重排（rerank）</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>第一轮向量检索快但粗：问题和段落是分别变成向量的，没有“一起读”。重排器（cross-encoder，例如 BERT；或者直接让 LLM 打分）把<b>问题和一个候选段落放在一起读</b>，给出相关度分，然后按分数重新排这 k 个候选。</p>
+    <p>关键：重排只在第一轮返回的 k 个候选里<b>调整顺序</b>，集合不变。第一轮没召回的段落，重排<b>找不回来</b>。</p>
+  </div>
+  <div class="ex"><b>例</b>
+    <p>第一轮 top-3：D1、D2、D3。重排打分 D2 0.91、D1 0.22、D3 0.05 → 新顺序 D2、D1、D3。如果真正有答案的是 D4，但它不在这 3 个里，重排无能为力，要去修切块或检索。</p>
+  </div>
+
+  <h3>6. RAG 整条流水线</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>RAG = 先检索（Retrieve），把检索到的段落放进 prompt（Augment），再让 LLM 根据这些段落写答案（Generate）。</p>
+    <pre>提前做（入库）：  加载文档 → 切块(chunk, 有重叠) → 每块嵌入成向量 → 存 向量+原文+元数据
+提问时：          问题 → 同一个模型嵌入 → 检索 top-k → 重排 → 拼进 prompt → LLM 生成答案并引用</pre>
+    <ul>
+      <li>向量是<b>嵌入模型</b>算的；<b>LLM 的角色</b>是根据放进 prompt 的段落写答案并标出引用。</li>
+      <li><b>切块</b>：每块单独读也要能回答问题。好块 “James Potter was Harry’s father.”；坏块 “was Harry’s father”（主语被切掉了）。最佳做法：按句子或段落边界切 + 相邻块适度重叠 + 每块自足。固定 token 数硬切、每句一块、大量重叠都不是最佳。</li>
+    </ul>
+  </div>
+
+  <h3>7. RAG 答错了，错在哪一步</h3>
+  <div class="ex"><b>例（W12-C02 p22）</b>
     <p>问题：“How do I connect Python to a database?”</p>
     <div class="tw"><table>
       <tr><th>运行</th><th>检索到的段落</th><th>模型回答</th><th>诊断</th></tr>
-      <tr><td>A</td><td>D3：关于 update 时的触发器</td><td>“这段没有连接方面的建议”</td><td><b>检索失败</b>：D2 根本没被取回</td></tr>
-      <tr><td>B</td><td>D2：psycopg2 connects to PostgreSQL</td><td>“需要的端口是 6432 [D2]”</td><td><b>生成失败</b>：D2 里没有端口，模型自己加的</td></tr>
+      <tr><td>A</td><td>D3：关于触发器</td><td>“这段没有连接方面的建议”</td><td><b>检索失败</b>：D2 根本没取回</td></tr>
+      <tr><td>B</td><td>D2：psycopg2 connects to PostgreSQL</td><td>“端口是 6432 [D2]”</td><td><b>生成失败</b>：D2 没提端口，模型自己编的</td></tr>
     </table></div>
-    <p>判断顺序：先看段落里有没有这个事实。没有 → 修检索；有但答案多加了内容 → 修 prompt 或模型。</p>
+    <p>判断顺序：先看取回的段落里<b>有没有</b>这个事实。没有 → 修检索；有，但答案多了段落里没有的东西 → 修 prompt 或模型。</p>
   </div>
 
+  <div class="sheetline">“最相似”用向量；精确词/ID 用倒排 BM25；可混合<br>ORDER BY emb &lt;-&gt; q LIMIT k：欧氏距离，升序；无索引=精确<br>IVF：分 list，扫 nprobe 个，越多 recall 越高越慢<br>HNSW：多层图，近似，recall 可 &lt; 100%<br>rerank：问题+候选一起读，只重排 top-k，找不回漏的<br>LLM：据段落写答案+引用；嵌入是嵌入模型做<br>chunk：边界切+重叠+自足<br>段落里没有→检索错；段落有但答案多编→生成错</div>
+
   <details><summary>课堂原题：什么时候用向量数据库？</summary><div>
-    <ol><li>需要按精确关键词或 ID 搜索时</li><li>请求要找最相似的条目时</li><li>集合太大 B-tree 装不下时</li><li>数据里有图片或音频时</li></ol>
+    <ol><li>需要按精确关键词或 ID 搜索</li><li>请求要找最相似的条目</li><li>集合太大 B-tree 装不下</li><li>数据里有图片或音频</li></ol>
     <p class="ans">答案 B。</p>
   </div></details>
   <details><summary>课堂原题：HNSW 返回的是真正的最近邻吗？</summary><div>
-    <ol><li>是，贪心下降会访问所有更近的向量</li><li>不是，近似结果更快，recall 可能低于 100%</li><li>是，层数够多就会比较每个向量</li><li>取决于 k，k 够大就精确</li></ol>
+    <ol><li>是，贪心下降会访问所有更近的向量</li><li>不是，近似结果更快，recall 可能低于 100%</li><li>是，层数够多就会比较每个向量</li><li>k 够大就精确</li></ol>
     <p class="ans">答案 B。</p>
   </div></details>
+  <details><summary>课堂原题：哪种切块最好？</summary><div>
+    <ol><li>固定 token 数切，不重叠</li><li>每句一块</li><li>按句子或段落边界切，相邻重叠，每块自足</li><li>大量重叠</li></ol>
+    <p class="ans">答案 C。</p>
+  </div></details>
   <details><summary>课堂原题：为什么要重排？</summary><div>
-    <ol><li>第一轮打的是向量分，所以每段都要重打分</li><li>把问题和每个候选一起读，修正候选的顺序</li><li>重排还能找回第一轮漏掉的段落</li><li>第二次嵌入能得到更长更精确的向量</li></ol>
+    <ol><li>第一轮打的是向量分，所以每段都要重打分</li><li>把问题和每个候选一起读，修正候选的顺序</li><li>重排还能找回第一轮漏掉的段落</li><li>第二次嵌入得到更长更精确的向量</li></ol>
     <p class="ans">答案 B。C 是最常见的错误选项。</p>
   </div></details>
   <details><summary>课堂原题：语言模型在 RAG 中的角色？</summary><div>
-    <ol><li>把问题和段落嵌入到同一个向量空间</li><li>决定检索器返回哪 k 段</li><li>根据检索到的段落写答案并引用</li><li>把段落存进索引供以后查询</li></ol>
+    <ol><li>把问题和段落嵌入到同一个空间</li><li>决定检索器返回哪 k 段</li><li>根据检索到的段落写答案并引用</li><li>把段落存进索引</li></ol>
     <p class="ans">答案 C。</p>
   </div></details>
 </div>
@@ -419,46 +586,67 @@ ROLLBACK;</pre>
 <section class="band alt sec" id="sql">
 <div class="wrap">
   <h2>★ SQL 与 NULL 的陷阱（W3–6）</h2>
-  <h3>要抄的规则</h3>
-  <ul>
-    <li>逻辑执行顺序：FROM → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT。所以 WHERE、HAVING 里不能用 SELECT 里起的别名，ORDER BY 可以。</li>
-    <li>任何值和 NULL 比较（包括 <code>NULL = NULL</code>）结果都是 UNKNOWN。WHERE 和 ON 只保留 TRUE；CHECK 只拒绝 FALSE，所以 UNKNOWN 能通过 CHECK。</li>
-    <li>COUNT(*) 数行；COUNT(列)、SUM、AVG、MIN、MAX 都跳过 NULL。</li>
-    <li>UNION、INTERSECT、EXCEPT 会去重；UNION ALL 保留。普通 SELECT 默认保留重复。</li>
-    <li>PostgreSQL 默认：ASC 时 NULL 排最后，DESC 时 NULL 排<b>最前</b>（NULL 被当成最大）。</li>
-  </ul>
 
-  <div class="ex"><b>例 1：三值逻辑</b>
+  <h3>1. SQL 的逻辑执行顺序</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>SQL 写的顺序是 SELECT 在最前，但数据库<b>逻辑上</b>是按下面的顺序处理的：</p>
+    <pre>FROM / JOIN → WHERE → GROUP BY → HAVING → SELECT → DISTINCT → ORDER BY → LIMIT</pre>
+    <ul>
+      <li>FROM：先确定从哪些表、怎么连起来。</li>
+      <li>WHERE：逐行过滤（此时还没分组，不能用 AVG 这类聚合）。</li>
+      <li>GROUP BY：分组。HAVING：过滤组（可以用聚合）。</li>
+      <li>SELECT：这时才计算输出列、起别名。</li>
+      <li>ORDER BY、LIMIT：最后排序、截取。</li>
+    </ul>
+    <p>推论：SELECT 里起的别名，在 WHERE、HAVING 里<b>还不存在</b>，不能用；在 ORDER BY 里可以用。</p>
+  </div>
+  <pre>SELECT cid, AVG(mark) AS avg_mark FROM Enroll
+GROUP BY cid
+HAVING avg_mark &gt;= 70;      -- 错：HAVING 先于 SELECT 执行
+HAVING AVG(mark) &gt;= 70;     -- 对
+ORDER BY avg_mark DESC;     -- 对</pre>
+
+  <h3>2. NULL 和三值逻辑</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>NULL 表示“未知 / 没有值”，不是 0，也不是空字符串。和 NULL 做任何比较（包括 <code>NULL = NULL</code>），结果既不是真也不是假，而是 <b>UNKNOWN</b>。所以判断空值要用 <code>IS NULL</code>，不能用 <code>= NULL</code>。</p>
     <div class="tw"><table>
-      <tr><th>表达式</th><th>结果</th><th>原因</th></tr>
-      <tr><td>FALSE AND UNKNOWN</td><td>FALSE</td><td>有一个假就是假</td></tr>
-      <tr><td>TRUE OR UNKNOWN</td><td>TRUE</td><td>有一个真就是真</td></tr>
-      <tr><td>TRUE AND UNKNOWN</td><td>UNKNOWN</td><td>取决于未知那部分</td></tr>
+      <tr><th>表达式</th><th>结果</th><th>道理</th></tr>
+      <tr><td>FALSE AND UNKNOWN</td><td>FALSE</td><td>有一个假，整体必假</td></tr>
+      <tr><td>TRUE OR UNKNOWN</td><td>TRUE</td><td>有一个真，整体必真</td></tr>
+      <tr><td>TRUE AND UNKNOWN</td><td>UNKNOWN</td><td>取决于未知的那部分</td></tr>
       <tr><td>NOT UNKNOWN</td><td>UNKNOWN</td><td>还是未知</td></tr>
     </table></div>
-    <p>例：<code>WHERE mark &gt;= 60 OR mark &lt; 60</code> 不会返回 mark 为 NULL 的行，因为两边都是 UNKNOWN。</p>
+    <p>谁留下来：<b>WHERE 和 ON 只保留 TRUE</b>（FALSE、UNKNOWN 都丢）；<b>CHECK 只拒绝 FALSE</b>（UNKNOWN 能通过）。所以 <code>CHECK (mark &gt;= 0)</code> 允许 mark 为 NULL，要禁止就加 NOT NULL。</p>
   </div>
+  <p>例：<code>WHERE mark &gt;= 60 OR mark &lt; 60</code> 不会返回 mark 为 NULL 的行，因为两边都是 UNKNOWN，OR 起来还是 UNKNOWN。</p>
 
-  <div class="ex"><b>例 2：NOT IN 遇到 NULL，一行也不返回（W06-C05 Q6）</b>
-    <p>上海某天 29°C，杭州的温度是 30、30、28、NULL。想找“上海温度不等于杭州任何一天”的日子：</p>
+  <h3>3. NOT IN 遇到 NULL，一行也不返回</h3>
+  <div class="why"><b>先弄懂</b>
+    <p><code>x NOT IN (a, b, c)</code> 等于 <code>x &lt;&gt; a AND x &lt;&gt; b AND x &lt;&gt; c</code>。只要列表里有一个 NULL，就有一项是 UNKNOWN，整个 AND 最多是 UNKNOWN，永远不会是 TRUE，于是 WHERE 一行都不留。</p>
+  </div>
+  <div class="ex"><b>例（W06-C05 Q6）</b>
+    <p>上海某天 29°C；杭州温度 30、30、28、NULL。</p>
     <pre>SELECT city, date, temperature FROM Weather
 WHERE city = 'Shanghai' AND temperature NOT IN (
   SELECT temperature FROM Weather WHERE city = 'Hangzhou');</pre>
-    <p>29 &lt;&gt; 30 真，29 &lt;&gt; 28 真，但 29 &lt;&gt; NULL 是 UNKNOWN。NOT IN 要求“全都不等”，结果是 TRUE AND … AND UNKNOWN = UNKNOWN，被 WHERE 丢掉。所以<b>一行也不返回</b>。</p>
-    <p>修法一：子查询加 <code>AND temperature IS NOT NULL</code>。修法二：改用 NOT EXISTS（它只问“有没有相等的行”，NULL 不会造成相等）。</p>
+    <p>29 &lt;&gt; 30 真、29 &lt;&gt; 28 真、29 &lt;&gt; NULL 未知 → TRUE AND TRUE AND UNKNOWN = UNKNOWN → 丢掉。结果<b>一行也没有</b>。</p>
+    <p>修法一：子查询加 <code>AND temperature IS NOT NULL</code>。修法二：改用 <code>NOT EXISTS (SELECT 1 … WHERE h.temperature = s.temperature)</code>，它只问“有没有相等的行”，NULL 不会造成相等，就不会出问题。</p>
   </div>
 
-  <div class="ex"><b>例 3：ANY / ALL 遇到空集（W06-C05）</b>
-    <p>没有北京的记录，所以子查询是空集：</p>
+  <h3>4. ANY / ALL 遇到空集</h3>
+  <div class="why"><b>先弄懂</b>
     <ul>
-      <li><code>29 &gt; ANY (空集)</code> = <b>false</b>：找不到一个成功的比较。</li>
-      <li><code>29 &gt; ALL (空集)</code> = <b>true</b>：找不到一个失败的比较。</li>
+      <li><code>x &gt; ANY (集合)</code>：只要<b>有一个</b>比较成立就为真。空集里一个元素都没有 → 找不到成立的 → <b>false</b>。</li>
+      <li><code>x &gt; ALL (集合)</code>：<b>所有</b>比较都成立才为真，等价于“找不到不成立的”。空集里找不到不成立的 → <b>true</b>。</li>
     </ul>
-    <p>空集和 NULL 是两回事：空集是“没有行”，NULL 是“有一行但值未知”。</p>
+    <p>空集和 NULL 不同：空集是“没有行”，NULL 是“有一行但值未知”。</p>
   </div>
 
-  <div class="ex"><b>例 4：聚合遇到 NULL 和空输入</b>
-    <p>Enroll 表某门课的 mark 是 80、NULL、50：</p>
+  <h3>5. 聚合函数和 NULL</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>COUNT(*) 数行数，不管内容；其余聚合（COUNT(列)、SUM、AVG、MIN、MAX）都<b>跳过 NULL</b>。</p>
+  </div>
+  <div class="ex"><b>例：某门课的 mark 是 80、NULL、50</b>
     <div class="tw"><table>
       <tr><th>表达式</th><th>结果</th></tr>
       <tr><td>COUNT(*)</td><td>3</td></tr>
@@ -466,20 +654,18 @@ WHERE city = 'Shanghai' AND temperature NOT IN (
       <tr><td>SUM(mark)</td><td>130</td></tr>
       <tr><td>AVG(mark)</td><td>65（130 / 2，不是 130 / 3）</td></tr>
     </table></div>
-    <p>如果 WHERE 筛完一行都不剩：</p>
-    <ul>
-      <li>没有 GROUP BY：仍返回一行，COUNT = 0，SUM、AVG、MAX = NULL。</li>
-      <li>有 GROUP BY：没有任何组，返回 <b>0 行</b>。</li>
-    </ul>
+    <p>WHERE 筛完一行都不剩时：<b>没有 GROUP BY</b> 仍返回一行，COUNT = 0，SUM、AVG、MAX = NULL；<b>有 GROUP BY</b> 就没有任何组，返回 <b>0 行</b>。</p>
   </div>
 
-  <div class="ex"><b>例 5：别名不能在 WHERE 里用</b>
-    <pre>SELECT cid, AVG(mark) AS avg_mark FROM Enroll
-GROUP BY cid
-HAVING avg_mark &gt;= 70;      -- 错：HAVING 在 SELECT 之前执行
-HAVING AVG(mark) &gt;= 70;     -- 对
-ORDER BY avg_mark DESC;     -- 对：ORDER BY 在 SELECT 之后</pre>
-  </div>
+  <h3>6. 其他容易考的</h3>
+  <ul>
+    <li>UNION、INTERSECT、EXCEPT 会<b>去重</b>；UNION ALL 保留重复；普通 SELECT 默认保留重复（要去重写 DISTINCT）。</li>
+    <li>PostgreSQL 默认：<b>ASC 时 NULL 排最后，DESC 时 NULL 排最前</b>（把 NULL 当成最大）。要改就写 NULLS LAST / NULLS FIRST。</li>
+    <li>没有 ORDER BY 时，LIMIT 取哪几行是不确定的。</li>
+    <li>自连接找“同组的一对”：<code>a.id &lt; b.id</code>，排除自己配自己和 (x,y)/(y,x) 重复。</li>
+  </ul>
+
+  <div class="sheetline">FROM→WHERE→GROUP→HAVING→SELECT→DISTINCT→ORDER→LIMIT；别名 WHERE/HAVING 不能用<br>F∧U=F，T∨U=T，T∧U=U，¬U=U；WHERE/ON 只留 T，CHECK 只拒 F<br>NOT IN 子查询含 NULL → 0 行；改 IS NOT NULL 或 NOT EXISTS<br>&gt;ANY(空)=false，&gt;ALL(空)=true<br>COUNT(*) 数行，其余跳 NULL；空输入无 GROUP：COUNT 0、AVG NULL；有 GROUP：0 行<br>UNION/EXCEPT 去重，UNION ALL 不去；DESC 时 NULL 在前</div>
 </div>
 </section>
 
@@ -487,27 +673,44 @@ ORDER BY avg_mark DESC;     -- 对：ORDER BY 在 SELECT 之后</pre>
 <section class="band sec" id="plpg">
 <div class="wrap">
   <h2>★ PL/pgSQL 与 psycopg2（W7–8）</h2>
-  <h3>要抄的规则</h3>
-  <ul>
-    <li>SELECT INTO 查不到行：变量是 NULL，FOUND = false。查到多行：只取第一行。</li>
-    <li>聚合查询（如 <code>SELECT COUNT(*) INTO n …</code>）总会返回一行，所以 FOUND 总是 true，即使 n = 0。</li>
-    <li>RETURN QUERY、RETURN NEXT 只把行追加到结果里，<b>不退出函数</b>；最后的 <code>RETURN;</code> 才结束。</li>
-    <li><code>FOR i IN 1..5</code> 两端都包含，跑 5 次；<code>FOREACH v IN ARRAY …</code> 遍历数组；<code>FOR r IN SELECT …</code> 遍历结果行。</li>
-    <li>RAISE EXCEPTION 中止整条语句并报错。</li>
-    <li>psycopg2：参数用 <code>%s</code> 占位、传元组，不要用字符串拼 SQL（会有注入风险）；rollback 撤销上次 commit 之后的所有修改。</li>
-  </ul>
 
-  <div class="ex"><b>例 1：FOUND 的两种情况</b>
+  <h3>1. SELECT INTO 和 FOUND</h3>
+  <div class="why"><b>先弄懂</b>
+    <p><code>SELECT 列 INTO 变量 FROM …</code>：把查询结果存进变量。系统变量 <b>FOUND</b> 记录“有没有取到行”。</p>
+    <ul>
+      <li>查不到行：变量 = NULL，FOUND = false。</li>
+      <li>查到多行：只取第一行（FOUND = true）。</li>
+      <li>聚合查询（<code>SELECT COUNT(*) INTO n …</code>）<b>总会返回一行</b>，所以 FOUND 总是 true，哪怕 n = 0。</li>
+    </ul>
+  </div>
+  <div class="ex"><b>例：你纸上的 course_mean</b>
     <pre>SELECT s.avg_mark INTO v_mean FROM course_stats s WHERE s.cid = 99;
--- 课程 99 不存在 → v_mean = NULL, FOUND = false → 进 RAISE EXCEPTION
+-- 课程 99 不存在 → 视图里没有这一行 → FOUND = false → RAISE EXCEPTION
 
 SELECT s.avg_mark INTO v_mean FROM course_stats s WHERE s.cid = 30;
--- 课程 30 存在但没人选课 → 视图里有这一行，avg_mark = NULL
+-- 课程 30 存在但没人选 → 视图里有这一行（LEFT JOIN 保留的），avg_mark = NULL
 -- FOUND = true，函数返回 NULL，不报错</pre>
-    <p>这正是你纸上 course_mean 函数的两种结果，要能区分“课程不存在”和“课程存在但没有成绩”。</p>
+    <p>要能区分“课程不存在”（报错）和“课程存在但没有成绩”（返回 NULL）。</p>
   </div>
 
-  <div class="ex"><b>例 2：追踪循环</b>
+  <h3>2. 返回多行：RETURN QUERY / RETURN NEXT</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>函数声明 <code>RETURNS SETOF 表名</code> 或 <code>RETURNS TABLE(…)</code> 就是返回多行。在 PL/pgSQL 里：</p>
+    <ul>
+      <li><code>RETURN QUERY SELECT …;</code>：把这条查询的所有行<b>追加</b>到结果里，<b>不会退出</b>函数，后面的代码继续跑。</li>
+      <li><code>RETURN NEXT r;</code>：追加一行，也不退出。</li>
+      <li>最后的 <code>RETURN;</code> 才真正结束函数。</li>
+    </ul>
+  </div>
+
+  <h3>3. 循环和报错</h3>
+  <ul>
+    <li><code>FOR i IN 1..5 LOOP … END LOOP;</code>：i = 1,2,3,4,5，<b>两端都包含</b>。</li>
+    <li><code>FOREACH v IN ARRAY ARRAY[2,4,6] LOOP</code>：遍历数组元素。</li>
+    <li><code>FOR r IN SELECT … LOOP</code>：遍历查询结果的每一行。</li>
+    <li><code>RAISE EXCEPTION '…'</code>：报错并中止这条语句，语句做的修改被撤销。</li>
+  </ul>
+  <div class="ex"><b>例：追踪循环</b>
     <pre>DECLARE s integer := 0;
 BEGIN
   FOR i IN 1..4 LOOP
@@ -515,26 +718,34 @@ BEGIN
   END LOOP;
   RETURN s;
 END;</pre>
-    <p>i = 1, 2, 3, 4（含 4）；偶数 2 和 4 被加上，返回 <b>6</b>。</p>
+    <p>i 取 1, 2, 3, 4（含 4）；偶数 2、4 被加上，返回 <b>6</b>。</p>
   </div>
 
-  <div class="ex"><b>例 3：fetch 的返回值</b>
+  <h3>4. psycopg2：Python 连数据库</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>流程：<code>conn = psycopg2.connect(…)</code> 建连接 → <code>cur = conn.cursor()</code> 拿游标 → <code>cur.execute(sql, 参数)</code> 执行 → <code>fetchone / fetchall</code> 取结果 → <code>conn.commit()</code> 提交或 <code>conn.rollback()</code> 回滚。</p>
+    <ul>
+      <li>每一行结果是一个 Python <b>元组</b>。fetchone 一次取一行，fetchall 取<b>剩下的所有行</b>（列表）。游标会记住取到哪了。</li>
+      <li>参数写 <code>%s</code> 占位，值用元组传进去，让驱动负责加引号、转义。<b>不要</b>用字符串拼接或 f-string 把值塞进 SQL，会有 SQL 注入风险。</li>
+      <li>一个连接上默认所有操作在同一个事务里，直到 commit。rollback 撤销<b>上次 commit 之后</b>的全部修改。</li>
+    </ul>
+  </div>
+  <div class="ex"><b>例：逐次 fetch 得到什么</b>
     <pre>cur.execute("SELECT mark FROM Enroll WHERE sid = %s ORDER BY cid", (1,))
-# 结果有两行：mark 为 NULL、mark 为 80
-a = cur.fetchone()   # (None,)   有一行，值是 NULL
-b = cur.fetchall()   # [(80,)]   只取剩下的行
-c = cur.fetchone()   # None      已经没有行了
+# 结果两行：第一行 mark 是 NULL，第二行 mark 是 80
+a = cur.fetchone()   # (None,)   有一行，这一行的值是 NULL
+b = cur.fetchall()   # [(80,)]   剩下的行
+c = cur.fetchone()   # None      没有行了
 d = cur.fetchall()   # []        空列表</pre>
     <ul>
-      <li><code>(None,)</code> 和 <code>None</code> 不同：前者是“有一行，值是 NULL”，后者是“没有行”。</li>
-      <li><code>(1,)</code> 的逗号不能省：<code>(1)</code> 只是整数 1，不是元组。</li>
-      <li><code>SELECT COUNT(*) FROM Enroll WHERE sid = 999</code> 的 fetchone() 是 <code>(0,)</code>；<code>SELECT AVG(mark) …</code> 是 <code>(None,)</code>。</li>
+      <li><code>(None,)</code> ≠ <code>None</code>：前者是“有一行，值是 NULL”，后者是“没有行”。</li>
+      <li><code>(1,)</code> 的逗号不能省：<code>(1)</code> 只是整数 1。</li>
+      <li><code>SELECT COUNT(*) … WHERE sid = 999</code> 的 fetchone 是 <code>(0,)</code>；<code>SELECT AVG(mark) …</code> 是 <code>(None,)</code>。</li>
+      <li>插入 A → commit → 插入 B → 插入 C → 出错 → rollback：A 保留，B、C 撤销。</li>
     </ul>
   </div>
 
-  <div class="ex"><b>例 4：rollback 撤销多少</b>
-    <p>同一个连接上：插入 A → commit → 插入 B → 插入 C → 出错 → rollback。最后 A 在，B 和 C 都被撤销（它们属于上次 commit 之后的同一个事务）。</p>
-  </div>
+  <div class="sheetline">SELECT INTO 无行：NULL + FOUND=false；多行取第一行；聚合必有一行 FOUND=true<br>RETURN QUERY/NEXT 追加不退出，最后 RETURN;<br>FOR i IN 1..5 含两端<br>fetchone: (None,)=有行值NULL，None=没行；fetchall 取剩下，空=[]<br>%s + 元组 (x,)；rollback 撤销上次 commit 之后全部</div>
 </div>
 </section>
 
@@ -543,21 +754,36 @@ d = cur.fetchall()   # []        空列表</pre>
 <div class="wrap">
   <h2>ER 与约束（W1–2）</h2>
   <p class="lead">优先级最低，纸上写不下就背下来。</p>
+  <div class="why"><b>先弄懂</b>
+    <ul>
+      <li><b>实体</b>：有自己身份（键）的东西，如 Student、Course。<b>属性</b>：描述实体的值，如 name。一个东西如果有自己的身份、会被多处共用（比如 Programme 专业），就该做成实体而不是文本属性。</li>
+      <li><b>联系</b>：实体之间的关系，如 Enrols。<b>基数</b>说“最多几个”（1:1、1:N、M:N）；<b>参与</b>说“至少有没有一个”（必须 / 可选）。要从两个方向读：一个学生能选多门课吗？一门课能有多个学生吗？</li>
+      <li>属于“这一对”的属性放在联系上：mark 既不属于学生也不属于课程，而是“某学生在某课程”的成绩，所以放在 Enrols 上。</li>
+    </ul>
+  </div>
+  <h3>映射成表</h3>
   <ul>
-    <li>1:N：外键放在“多”的一侧。例：每个客户属于一家分行 → Customer 表里放 branch_id REFERENCES Branch；必须属于 → 加 NOT NULL；<b>不能</b>加 UNIQUE，否则一家分行只能有一个客户。</li>
-    <li>M:N：用连接表 Owns(account_id, customer_id, last_accessed)，主键是 (account_id, customer_id)。每一列单独可以重复，只是同一对不能重复。关系上的属性（mark、lastAccessed）放在连接表里。</li>
-    <li>主键：唯一且非空。外键：值可重复，可为 NULL（NULL 不检查）。UNIQUE：允许多个 NULL。先插父表，再插子表。</li>
-    <li>psql：<code>\dt</code> 列出所有表，<code>\d students</code> 看表结构，<code>SELECT *</code> 看的是数据不是结构。</li>
+    <li><b>1:N</b>：外键放在“多”的一侧。每个客户属于一家分行 → Customer 表放 branch_id REFERENCES Branch(id)；必须属于 → 加 NOT NULL；<b>不能</b>加 UNIQUE，否则一家分行只能有一个客户。</li>
+    <li><b>M:N</b>：建连接表 Owns(account_id, customer_id, last_accessed)，主键 (account_id, customer_id)。每一列单独可以重复，只是同一对不能重复。联系上的属性放在连接表里。</li>
   </ul>
-
+  <h3>五种约束</h3>
+  <div class="tw"><table>
+    <tr><th>约束</th><th>保证什么</th><th>NULL 怎么处理</th></tr>
+    <tr><td>PRIMARY KEY</td><td>唯一且非空</td><td>不允许</td></tr>
+    <tr><td>FOREIGN KEY</td><td>引用的父行必须存在</td><td>允许 NULL，NULL 不检查</td></tr>
+    <tr><td>UNIQUE</td><td>不重复</td><td>允许多个 NULL</td></tr>
+    <tr><td>NOT NULL</td><td>必须有值</td><td>—</td></tr>
+    <tr><td>CHECK</td><td>条件不能为假</td><td>UNKNOWN 能通过</td></tr>
+  </table></div>
+  <p>插入顺序：先插父表（被引用的），再插子表。psql 命令：<code>\dt</code> 列出所有表，<code>\d students</code> 看表结构，<code>SELECT *</code> 看的是数据不是结构。</p>
   <div class="ex"><b>例：哪些行能插入（Quiz 1 Q8）</b>
     <p>ROASTERS 有 roaster_id 1、2。COFFEES 已有 (10, Dirty, 1)、(11, Flat White, 2)。</p>
     <div class="tw"><table>
       <tr><th>新行</th><th>结果</th><th>原因</th></tr>
       <tr><td>(12, Seasonal, 2)</td><td class="y">接受</td><td>12 是新 ID，烘焙商 2 存在</td></tr>
-      <tr><td>(10, Cold Brew, 1)</td><td class="n">拒绝</td><td>主键 10 已存在，换名字也没用</td></tr>
+      <tr><td>(10, Cold Brew, 1)</td><td class="n">拒绝</td><td>主键 10 已存在，换名字没用</td></tr>
       <tr><td>(13, Espresso, 9)</td><td class="n">拒绝</td><td>外键：烘焙商 9 不存在</td></tr>
-      <tr><td>(14, Dirty, 1)</td><td class="y">接受</td><td>name 没声明 UNIQUE，可以重名</td></tr>
+      <tr><td>(14, Dirty, 1)</td><td class="y">接受</td><td>name 没声明 UNIQUE，可以重名；外键可重复</td></tr>
     </table></div>
   </div>
 </div>
@@ -566,32 +792,77 @@ d = cur.fetchall()   # []        空列表</pre>
 <!-- ============ Q11 ============ -->
 <section class="band sec" id="q11">
 <div class="wrap">
-  <h2>Q11 SQL、视图、函数（33 分）要补的</h2>
+  <h2>Q11 SQL、视图、函数（33 分）</h2>
   <p class="lead">示例都用你纸上的表：Course(cid, title) 有 10、20、30；Enroll(cid, sid, mark) 有 (10,1,80)、(10,2,NULL)、(20,1,50)。</p>
 
-  <h3>1. 反连接：找“没有”的</h3>
-  <p>找没人选的课程，三种写法结果一样：</p>
-  <pre>-- 写法一：LEFT JOIN + IS NULL
-SELECT c.cid FROM Course c
+  <h3>1. 读题先找四个关键词</h3>
+  <div class="why"><b>先弄懂</b>
+    <ul>
+      <li><b>for each …</b>：决定输出一行代表什么、按什么 GROUP BY。</li>
+      <li><b>including those with none / 包括没有的</b>：要从“主表”出发 LEFT JOIN，否则零的那些会消失。</li>
+      <li><b>all / every / 所有</b>：要用“不存在反例”的写法（双重 NOT EXISTS）。</li>
+      <li><b>including ties / 并列</b>：不能用 LIMIT 1。</li>
+    </ul>
+  </div>
+
+  <h3>2. 零计数：LEFT JOIN + COUNT(子表键)</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>想要“每门课的选课人数，没人选的显示 0”。从 Course 出发 LEFT JOIN Enroll，课程 30 没有匹配，也会留下一行，Enroll 那边的列全是 NULL。再用 <code>COUNT(e.sid)</code>：它跳过 NULL，所以课程 30 数出来是 <b>0</b>。如果用 COUNT(*)，课程 30 那一行会被数成 1，就错了。</p>
+  </div>
+  <pre>SELECT c.cid, COUNT(e.sid) AS n FROM Course c
 LEFT JOIN Enroll e ON e.cid = c.cid
-WHERE e.cid IS NULL;            -- 要测右表的非空键列
+GROUP BY c.cid;            -- (10,2) (20,1) (30,0)</pre>
+  <p><b>条件放 ON 还是 WHERE</b>：要“每门课的及格人数，没人及格显示 0”，条件必须放 ON：<code>ON e.cid = c.cid AND e.mark &gt;= 60</code> → (10,1)(20,0)(30,0)。如果放 WHERE，LEFT JOIN 补出来的 NULL 行会被 WHERE 丢掉，课程 20、30 整个消失。（你纸上已经写对了。）</p>
+
+  <h3>3. 反连接：找“没有”的</h3>
+  <pre>-- 写法一：LEFT JOIN + IS NULL（要测右表一定非空的列，比如它的键）
+SELECT c.cid FROM Course c LEFT JOIN Enroll e ON e.cid = c.cid
+WHERE e.cid IS NULL;
 
 -- 写法二：NOT EXISTS（最稳，不怕 NULL）
 SELECT c.cid FROM Course c
 WHERE NOT EXISTS (SELECT 1 FROM Enroll e WHERE e.cid = c.cid);
 
--- 写法三：EXCEPT（你纸上已有）
+-- 写法三：EXCEPT
 SELECT cid FROM Course EXCEPT SELECT cid FROM Enroll;</pre>
-  <p>结果都是 <b>30</b>。注意写法一不能测 <code>e.mark IS NULL</code>：(10,2,NULL) 这行 mark 本来就是 NULL，会把课程 10 也错选进来。</p>
+  <p>结果都是 <b>30</b>。写法一不能测 <code>e.mark IS NULL</code>：(10,2,NULL) 的 mark 本来就是 NULL，会把课程 10 也错选进来。</p>
 
-  <h3>2. 保留并列的“最高”</h3>
-  <p>例：找平均分最高的课程，如果并列要全部返回。</p>
+  <h3>4. “所有”：双重 NOT EXISTS 怎么读</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>“学生 s 通过了所有必修课” = “<b>不存在</b>一门必修课 r，使得<b>不存在</b> s 通过 r 的记录”。也就是：找不到一门 s 没通过的必修课。</p>
+    <pre>SELECT s.sid FROM Student s
+WHERE NOT EXISTS (                 -- 不存在这样的必修课 r：
+  SELECT 1 FROM Required r
+  WHERE NOT EXISTS (               --   s 没有通过 r 的记录
+    SELECT 1 FROM Enroll e
+    WHERE e.sid = s.sid AND e.cid = r.cid AND e.mark &gt;= 60));</pre>
+    <p>边界：必修课表为空时，“找不到反例”成立，<b>所有学生</b>都会被选上。题目若要求至少有一门必修，再加一个 EXISTS。</p>
+  </div>
+
+  <h3>5. 保留并列的“最高”和排名</h3>
   <pre>SELECT cid, avg_mark FROM course_stats
 WHERE avg_mark = (SELECT MAX(avg_mark) FROM course_stats);</pre>
-  <p>不要用 <code>ORDER BY avg_mark DESC LIMIT 1</code>：两门课并列时只会返回一门，而且返回哪一门不确定。另外 DESC 时 NULL 排在最前，课程 30 的 avg_mark 是 NULL，会被排到第一！要用 LIMIT 就得写 <code>DESC NULLS LAST</code>。</p>
-  <p>要“每组前两名，保留并列”：用 DENSE_RANK，外层筛 <code>pos &lt;= 2</code>。分数 90、90、80、70：RANK 是 1,1,3,4，DENSE_RANK 是 1,1,2,3，所以 DENSE_RANK ≤ 2 取到 90、90、80 三人。</p>
+  <p>不要用 <code>ORDER BY avg_mark DESC LIMIT 1</code>：并列时只返回一门，而且返回哪门不确定。还有个坑：DESC 时 NULL 排最前，课程 30 的 avg_mark 是 NULL，会被排到第一！真要用 LIMIT 就写 <code>DESC NULLS LAST</code>。</p>
+  <div class="why"><b>先弄懂：窗口函数</b>
+    <p><code>函数() OVER (PARTITION BY 分组 ORDER BY 排序)</code>：在每组内部算一个值，但<b>不像 GROUP BY 那样把行合并</b>，每一行都保留，只是多了一列。</p>
+    <div class="tw"><table>
+      <tr><th>分数</th><th>ROW_NUMBER</th><th>RANK</th><th>DENSE_RANK</th></tr>
+      <tr><td>90</td><td>1</td><td>1</td><td>1</td></tr>
+      <tr><td>90</td><td>2</td><td>1</td><td>1</td></tr>
+      <tr><td>80</td><td>3</td><td>3</td><td>2</td></tr>
+      <tr><td>70</td><td>4</td><td>4</td><td>3</td></tr>
+    </table></div>
+    <p>ROW_NUMBER 不管并列硬编号；RANK 并列后跳号；DENSE_RANK 并列后不跳号。“每组前两档、保留并列”用 DENSE_RANK ≤ 2 → 取到 90、90、80。窗口函数不能直接写在 WHERE 里，要先放进 WITH（CTE）或子查询，外层再筛（你纸上 WITH ranked 的写法是对的）。</p>
+  </div>
 
-  <h3>3. PL/pgSQL 返回多行</h3>
+  <h3>6. 视图和函数</h3>
+  <div class="why"><b>先弄懂</b>
+    <ul>
+      <li><b>视图</b>：给一条查询起个名字存起来，以后像表一样用。存的是<b>查询定义</b>，不是数据；每次查视图都会重新算，所以底表变了视图结果也跟着变。</li>
+      <li><b>函数</b>：比视图多了<b>参数</b>和明确的<b>返回类型</b>（契约）。<code>RETURNS numeric</code> 返回一个值；<code>RETURNS TABLE(…)</code> / <code>RETURNS SETOF …</code> 返回多行。</li>
+      <li>类型要对上：COUNT 返回 <b>bigint</b>；整数列的 AVG 返回 <b>numeric</b>。所以你纸上 RETURNS TABLE(course_id integer, enrolled bigint) 是对的。</li>
+    </ul>
+  </div>
   <pre>CREATE FUNCTION enrolls_of(p_cid integer)
 RETURNS SETOF Enroll
 LANGUAGE plpgsql AS $$
@@ -606,13 +877,10 @@ END $$;
 SELECT * FROM enrolls_of(10);   -- (10,1,80), (10,2,NULL)
 SELECT * FROM enrolls_of(30);   -- 0 行，不报错
 SELECT * FROM enrolls_of(99);   -- 报错 Unknown course 99</pre>
-  <p>你纸上的 course_at_least 是 LANGUAGE sql 版本（函数体直接是一条 SELECT）；PL/pgSQL 版本要写 BEGIN … END，并用 RETURN QUERY 交出结果。</p>
-
-  <h3>4. 平均值保留两位、调用方式</h3>
   <ul>
-    <li><code>ROUND(AVG(mark), 2)</code>：mark 是 integer 时 AVG 返回 numeric，可以直接 ROUND。</li>
-    <li>如果是 real/double 列：<code>ROUND(AVG(price)::numeric, 2)</code>，因为 PostgreSQL 的 ROUND(double, 2) 不存在会报错。课件就是这么写的。</li>
-    <li>调用：返回表的函数用 <code>SELECT * FROM course_at_least(1);</code>，返回单个值的用 <code>SELECT course_mean(10);</code>（得 80）。</li>
+    <li>LANGUAGE sql 的函数，函数体直接是一条 SELECT（你纸上的 course_at_least）；LANGUAGE plpgsql 要写 BEGIN … END，用 RETURN QUERY 交出多行。</li>
+    <li>调用：返回表的用 <code>SELECT * FROM course_at_least(1);</code>；返回单值的用 <code>SELECT course_mean(10);</code>（得 80）。</li>
+    <li>保留两位：整数列 <code>ROUND(AVG(mark), 2)</code> 直接可用；real/double 列要 <code>ROUND(AVG(price)::numeric, 2)</code>，因为 PostgreSQL 没有 ROUND(double, 2)。</li>
   </ul>
 </div>
 </section>
@@ -620,11 +888,27 @@ SELECT * FROM enrolls_of(99);   -- 报错 Unknown course 99</pre>
 <!-- ============ Q12 ============ -->
 <section class="band alt sec" id="q12">
 <div class="wrap">
-  <h2>Q12 触发器（7 分）要补的</h2>
-  <p class="lead">课上讲过的触发器有 5 类，你纸上只有“维护总额”和“BEFORE 改写 NEW”两类。</p>
+  <h2>Q12 触发器（7 分）</h2>
 
-  <h3>1. 先画差量表，再写代码</h3>
-  <p>Employee(id, dept, salary) 改动时维护 Department.totSal：</p>
+  <h3>1. 触发器的四个要素</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>触发器 = “某张表发生某种修改时，自动执行一个函数”。写 CREATE TRIGGER 时要定四件事：</p>
+    <ul>
+      <li><b>事件</b>：INSERT、UPDATE、DELETE（可以用 OR 组合）；<code>UPDATE OF score</code> 表示只在 SET 改了 score 时触发。</li>
+      <li><b>时机</b>：<b>BEFORE</b> 在写入之前，能检查、修改甚至取消这一行；<b>AFTER</b> 在写入之后，用来同步更新<b>别的表</b>（如总额、日志）。</li>
+      <li><b>粒度</b>：<b>FOR EACH ROW</b> 每改一行执行一次；<b>FOR EACH STATEMENT</b> 一条 SQL 只执行一次。一条 UPDATE 改了 5 行：行级 5 次，语句级 1 次；改了 0 行：行级 0 次，语句级仍 1 次。</li>
+      <li><b>函数</b>：<code>RETURNS trigger</code>，在里面用 OLD、NEW、TG_OP。</li>
+    </ul>
+    <div class="tw"><table>
+      <tr><th>事件</th><th>OLD</th><th>NEW</th></tr>
+      <tr><td>INSERT</td><td>NULL（没有旧行）</td><td>插入的行</td></tr>
+      <tr><td>UPDATE</td><td>改之前的行</td><td>改之后的行</td></tr>
+      <tr><td>DELETE</td><td>被删的行</td><td>NULL</td></tr>
+    </table></div>
+    <p><b>返回值</b>：BEFORE ROW 返回 NEW（DELETE 时返回 OLD）= 继续写入；返回 <b>NULL</b> = 跳过这一行，不报错。AFTER 的返回值被忽略（习惯写 RETURN NULL）。语句级触发器里没有 OLD/NEW。</p>
+  </div>
+
+  <h3>2. 维护总额：先画差量表</h3>
   <div class="tw"><table>
     <tr><th>事件</th><th>旧部门</th><th>新部门</th></tr>
     <tr><td>INSERT 工资 50 到部门 B</td><td>无</td><td>B + 50</td></tr>
@@ -632,31 +916,31 @@ SELECT * FROM enrolls_of(99);   -- 报错 Unknown course 99</pre>
     <tr><td>UPDATE 同部门 40 → 55</td><td>A − 40</td><td>A + 55，净 +15</td></tr>
     <tr><td>UPDATE 调部门 A/40 → B/55</td><td>A − 40</td><td>B + 55</td></tr>
   </table></div>
-  <p>你纸上用两个独立的 IF 是对的：UPDATE 两个都进。<b>不能</b>写成 IF … ELSIF，那样 UPDATE 只执行一半。</p>
+  <p>规律：DELETE 或 UPDATE 要从 OLD.dept 扣 OLD.salary；INSERT 或 UPDATE 要给 NEW.dept 加 NEW.salary。所以写<b>两个独立的 IF</b>（你纸上就是这样，对的）。不能写 IF … ELSIF：UPDATE 进了第一个分支就不会进第二个，只做一半。</p>
 
-  <h3>2. BEFORE 校验：不合法就报错</h3>
+  <h3>3. BEFORE 校验：不合法就报错</h3>
   <pre>CREATE FUNCTION check_score() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
   IF NEW.score IS NULL OR NEW.score NOT BETWEEN 0 AND 100 THEN
     RAISE EXCEPTION 'Use an integer from 0 to 100';
   END IF;
-  RETURN NEW;          -- 放行
+  RETURN NEW;
 END $$;
 CREATE TRIGGER check_score_ins BEFORE INSERT ON Ratings
 FOR EACH ROW EXECUTE FUNCTION check_score();</pre>
-  <p>插入 score = 120 → 报错，这一行（连同这条语句）不会写入。</p>
+  <p>插入 score = 120 → 报错，这条 INSERT 失败，什么都不写入。</p>
 
-  <h3>3. BEFORE 返回 NULL：悄悄跳过这一行</h3>
-  <pre>-- 分数没变就不更新
+  <h3>4. BEFORE 返回 NULL：悄悄跳过</h3>
+  <pre>-- BEFORE UPDATE：分数没变就不更新
 IF NEW.score = OLD.score THEN RETURN NULL; END IF;
 RETURN NEW;
 
--- 保护 taster 1 的评分不被删除
+-- BEFORE DELETE：保护 taster 1 的评分不被删
 IF OLD.taster = 1 THEN RETURN NULL; END IF;
-RETURN OLD;            -- BEFORE DELETE 放行要返回 OLD（NEW 是 NULL）</pre>
-  <p>返回值规则：BEFORE ROW 返回 NEW（或 OLD）= 继续；返回 NULL = 跳过这一行、不报错。AFTER 触发器的返回值被忽略。</p>
+RETURN OLD;          -- DELETE 时 NEW 是 NULL，放行要返回 OLD</pre>
+  <p>和 RAISE EXCEPTION 的区别：返回 NULL 是“这一行跳过、语句照常成功”；RAISE 是“整条语句失败”。</p>
 
-  <h3>4. 日志触发器</h3>
+  <h3>5. 日志触发器</h3>
   <pre>CREATE FUNCTION log_rating() RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
   INSERT INTO rating_log(op, old_score, new_score, at)
@@ -665,104 +949,154 @@ BEGIN
 END $$;
 CREATE TRIGGER log_rating_trg AFTER INSERT OR UPDATE OR DELETE ON Ratings
 FOR EACH ROW EXECUTE FUNCTION log_rating();</pre>
-  <p>INSERT 时 OLD 为 NULL，记下 (INSERT, NULL, 新分)；DELETE 时 NEW 为 NULL，记下 (DELETE, 旧分, NULL)；UPDATE 两个都有。</p>
+  <p>INSERT 记 (INSERT, NULL, 新分)；DELETE 记 (DELETE, 旧分, NULL)；UPDATE 两个都有。TG_OP 是字符串 'INSERT' / 'UPDATE' / 'DELETE'。</p>
 
-  <h3>5. 维护平均值：存总和和数量</h3>
-  <p>平均值不能直接加减。例：Beer 表存 sum_score 和 n_scores，avg = sum_score / NULLIF(n_scores, 0)。INSERT 时 sum += NEW.score、n += 1；DELETE 时 sum −= OLD.score、n −= 1；UPDATE 时 sum += NEW.score − OLD.score，n 不变。</p>
-
-  <h3>6. 其他细节</h3>
+  <h3>6. 维护平均值：存总和与数量</h3>
+  <p>平均值不能直接加减。Beer 表存 sum_score 和 n_scores，平均 = sum_score / NULLIF(n_scores, 0)（NULLIF 让数量为 0 时变成 NULL，避免除零报错）。</p>
   <ul>
-    <li><code>AFTER UPDATE OF score ON Ratings</code>：只有 UPDATE 的 SET 里出现 score 时才触发。</li>
-    <li>一条 UPDATE 改了 5 行：FOR EACH ROW 触发 5 次，FOR EACH STATEMENT 触发 1 次。</li>
-    <li>一条 UPDATE 改了 0 行：行级触发 0 次，语句级仍触发 1 次。</li>
-    <li>语句级触发器里没有 OLD/NEW。</li>
+    <li>INSERT：sum += NEW.score，n += 1</li>
+    <li>DELETE：sum −= OLD.score，n −= 1</li>
+    <li>UPDATE：sum += NEW.score − OLD.score，n 不变</li>
   </ul>
+
+  <div class="sheetline">BEFORE：校验/改 NEW，RETURN NEW 继续，RETURN NULL 跳过；DELETE 放行 RETURN OLD<br>RAISE EXCEPTION = 整条语句失败<br>AFTER：改别的表，返回值忽略<br>ROW 每行一次；STATEMENT 一次（0 行也 1 次），无 OLD/NEW<br>日志：INSERT INTO log VALUES (TG_OP, OLD.x, NEW.x, now())<br>UPDATE OF col 只在 SET 该列时触发；salary 用 COALESCE</div>
 </div>
 </section>
 
 <!-- ============ Q13 ============ -->
 <section class="band sec" id="q13">
 <div class="wrap">
-  <h2>Q13 FD、范式、分解（20 分）要补的</h2>
+  <h2>Q13 FD、范式、分解（20 分）</h2>
 
-  <h3>1. 系统地找全部候选键</h3>
-  <p>把每个属性分成四类：只在左边出现（L）、只在右边（R）、两边都有（LR）、都不出现（N）。</p>
-  <ul><li>L 和 N 的属性<b>一定在</b>每个键里；R 的属性<b>一定不在</b>任何键里。</li>
-  <li>先算 (L∪N)⁺；等于全部属性就是唯一的键；不够就逐个加入 LR 属性试，找到的键的超集不用再试。</li></ul>
+  <h3>1. 基本概念</h3>
+  <div class="why"><b>先弄懂</b>
+    <ul>
+      <li><b>函数依赖 X→Y</b>：只要两行的 X 相同，Y 就一定相同。它来自<b>业务规则</b>，不能从样本数据推出来；样本只能<b>否定</b>一条 FD（找到 X 同 Y 不同的两行）。</li>
+      <li><b>闭包 X⁺</b>：从 X 出发，反复用 FD（左边全部已知时，把右边加进来），直到加不进新属性为止。X⁺ 就是 X 能决定的全部属性。</li>
+      <li><b>超键</b>：闭包等于全部属性的属性集。<b>候选键</b>：极小的超键，去掉任何一个属性就不再是超键。</li>
+      <li><b>主属性</b>：出现在<b>至少一个</b>候选键里的属性。其余是非主属性。</li>
+    </ul>
+  </div>
+  <div class="ex"><b>例：算闭包</b>
+    <p>F = {A→B, B→C, CD→E}，求 AD⁺：</p>
+    <ol><li>起点 {A, D}</li><li>A→B：左边 A 已知 → 加 B，得 {A,B,D}</li><li>B→C：加 C，得 {A,B,C,D}</li><li>CD→E：C、D 都已知 → 加 E，得 {A,B,C,D,E}</li><li>再扫一遍没有新的，停。AD⁺ = ABCDE。</li></ol>
+  </div>
+
+  <h3>2. 系统地找全部候选键</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>把每个属性分四类：只在箭头左边出现（L）、只在右边（R）、两边都有（LR）、哪里都不出现（N）。</p>
+    <ul><li>L 和 N 的属性<b>一定在</b>每个键里（没人能推出它们）。</li><li>R 的属性<b>一定不在</b>任何键里（总能被推出来）。</li><li>先算 (L∪N)⁺：等于全部就是唯一的键；不够就逐个加入 LR 属性试。已找到的键的超集不用再试（不满足极小性）。</li></ul>
+  </div>
   <div class="ex"><b>例：R(A,B,C,D)，F = {AB→C, C→D, D→A}</b>
     <ol>
-      <li>分类：B 只在左（L）；A、C、D 两边都有（LR）；没有 R、N。</li>
+      <li>分类：B 只在左（L）；A、C、D 两边都有（LR）。</li>
       <li>B⁺ = B，不够。</li>
-      <li>加一个 LR：AB⁺ = AB → C → D = ABCD ✓；BC⁺ = BC → D → A = ABCD ✓；BD⁺ = BD → A → C = ABCD ✓。</li>
-      <li>候选键：<b>AB、BC、BD</b>（都是两个属性，删任何一个都不够，满足极小性）。</li>
-      <li>主属性：A、B、C、D 全部。所以每条 FD 的右边都是主属性 → <b>3NF</b>。</li>
-      <li>BCNF？C→D 中 C⁺ = CDA ≠ 全部，C 不是超键 → 违反。最高范式：<b>3NF</b>。</li>
+      <li>加一个 LR：AB⁺ = AB→C→D = ABCD ✓；BC⁺ = BC→D→A = ABCD ✓；BD⁺ = BD→A，再 AB→C = ABCD ✓。</li>
+      <li>候选键：<b>AB、BC、BD</b>（两个属性，去掉任何一个都不够）。</li>
     </ol>
   </div>
 
-  <h3>2. 最小覆盖三步</h3>
-  <div class="ex"><b>例：F = {A→BC, B→C, AB→C}</b>
+  <h3>3. 范式：每一级在消除什么</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>范式的目的：减少冗余。如果一个属性被“不是键的东西”决定，同一个信息就会在很多行里重复存，改的时候容易改漏（更新异常）。</p>
+    <div class="tw"><table>
+      <tr><th>范式</th><th>要求</th><th>违反的例子</th></tr>
+      <tr><td>1NF</td><td>每格只存一个原子值</td><td>phone 列存 "123, 456"</td></tr>
+      <tr><td>2NF</td><td>没有“候选键的一部分 → 非主属性”</td><td>键 SC，C→D（D 只取决于课程）</td></tr>
+      <tr><td>3NF</td><td>每条非平凡 X→A：X 是超键，<b>或</b> A 是主属性</td><td>键 accountNo，branch→address（传递依赖）</td></tr>
+      <tr><td>BCNF</td><td>每条非平凡 X→A：X 是超键（没有例外）</td><td>I→C，C 是主属性所以 3NF 放过它，但 BCNF 不放过</td></tr>
+    </table></div>
+    <p>3NF 比 BCNF 多一个例外：右边是主属性就放过。所以 BCNF ⇒ 3NF ⇒ 2NF ⇒ 1NF。</p>
+  </div>
+  <div class="ex"><b>续上面的例：R(A,B,C,D)，F = {AB→C, C→D, D→A}，键 AB、BC、BD</b>
     <ol>
-      <li>右边拆成单属性：A→B，A→C，B→C，AB→C。</li>
-      <li>去掉左边多余属性：看 AB→C，只用 A 时 A⁺ = ABC 已含 C，所以 B 多余，变成 A→C（和已有的重复）。</li>
-      <li>去掉多余的 FD：A→C 能由 A→B、B→C 推出，删掉。</li>
-      <li>最小覆盖：<b>{A→B, B→C}</b>。</li>
+      <li>主属性：A、B、C、D 全部。</li>
+      <li>BCNF？C→D：C⁺ = CDA，不是全部 → C 不是超键，违反 BCNF。</li>
+      <li>3NF？C→D 右边 D 是主属性 ✓；D→A 右边 A 是主属性 ✓；AB→C 左边是超键 ✓ → 满足 3NF。</li>
+      <li>最高范式：<b>3NF</b>。</li>
     </ol>
+    <p>判最高范式的顺序：先求全部键和主属性 → 查 BCNF → 不满足再查 3NF → 再查 2NF。每一步都写出违规的那条 FD 和它的闭包作为证据。</p>
   </div>
 
-  <h3>3. 3NF 综合（一定无损、一定保依赖）</h3>
-  <div class="ex"><b>例：R(A,B,C,D,E)，F = {A→B, B→C}</b>
-    <ol>
-      <li>最小覆盖就是 {A→B, B→C}。</li>
-      <li>每条 FD 建一张表：AB、BC。</li>
-      <li>删掉被别的表包含的表：没有。</li>
-      <li>求键：A 只在左（L），D、E 都不出现（N），所以 ADE 必在键里；ADE⁺ = ABCDE ✓，键是 ADE。AB、BC 都不包含 ADE → <b>补一张键表 ADE</b>。</li>
-      <li>结果：<b>AB、BC、ADE</b>。（课上 BankLoans 补的 Borrower(customer, loan) 就是这一步。）</li>
-    </ol>
+  <h3>4. 无损分解和保依赖</h3>
+  <div class="why"><b>先弄懂</b>
+    <p><b>无损</b>：把 R 拆成 R1、R2，再按公共属性连接回来，得到的恰好是原表，不会多出假行。判据：公共属性 I = R1 ∩ R2，如果 I⁺ 包含 R1 或包含 R2（I 是其中一边的超键），就无损。直觉：公共属性能唯一确定一边的行，连接时就不会乱配。</p>
+    <p><b>保依赖</b>：原来的每条 FD，拆分后能不能只在各个小表里检查，不用先连接。判法：把各小表上成立的 FD 合在一起（叫 H），对原 F 的每条 X→A，用 H 算 X⁺，看是否含 A。</p>
+  </div>
+  <div class="ex"><b>例：无损（W09-C03 MC2）</b>
+    <p>R(A,B,C,D)，F = {A→B, B→C}，拆成 ABC 和 AD。公共属性 A，A⁺ = ABC，包含整个 ABC → <b>无损</b>。（只要包含一边就够了。）</p>
   </div>
 
-  <h3>4. BCNF 分解：一定无损，但可能丢依赖</h3>
+  <h3>5. BCNF 分解：一定无损，但可能丢依赖</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>做法：找一条违反 BCNF 的 X→Y，把 R 拆成 <b>X∪Y</b> 和 <b>R − (Y − X)</b>。对拆出来的表继续检查，直到都满足 BCNF。每一步公共属性都是 X，而 X→Y，所以一定无损。</p>
+  </div>
   <div class="ex"><b>例：R(A,B,C,D)，F = {A→B, B→C}，键 AD（W09-C03 原题）</b>
     <ol>
-      <li>B→C 违反 BCNF（B⁺ = BC，不是超键）→ 拆成 BC 和 ABD。</li>
-      <li>ABD 中 A→B 违反（A⁺ 在 ABD 中是 AB，不是超键）→ 拆成 AB 和 AD。</li>
-      <li>结果 <b>BC、AB、AD</b>，键分别是 B、A、AD。两条原 FD 都留在单张表里，这次没丢依赖。</li>
+      <li>B→C 违反（B⁺ = BC，不是超键）→ 拆成 BC 和 ABD。</li>
+      <li>ABD 中 A→B 违反（A 在 ABD 里不是超键，键是 AD）→ 拆成 AB 和 AD。</li>
+      <li>结果 <b>BC、AB、AD</b>，键分别是 B、A、AD。两条原 FD 都在某张表里，没丢依赖。</li>
       <li>无损验证（第一步）：BC ∩ ABD = B，B⁺ = BC ⊇ BC ✓。</li>
     </ol>
   </div>
   <div class="ex"><b>反例：BCNF 丢依赖（W09-C03 MC3）</b>
     <p>R(A,B,C,D)，F = {ABC→D, D→A}。D→A 违反 BCNF → 拆成 AD 和 BCD。</p>
-    <ul><li>无损：AD ∩ BCD = D，D⁺ = DA ⊇ AD ✓。</li>
-    <li>保依赖：子表只有 D→A。用它算 (ABC)⁺ = ABC，推不出 D → <b>ABC→D 丢了</b>。</li></ul>
-    <p>这就是为什么有时只分解到 3NF：3NF 综合保证保依赖，BCNF 不保证。</p>
+    <ul><li>无损：公共 D，D⁺ = DA ⊇ AD ✓。</li><li>保依赖：小表上只有 D→A。用它算 (ABC)⁺ = ABC，推不出 D → <b>ABC→D 丢了</b>。</li></ul>
+    <p>所以有时只分解到 3NF：3NF 综合法保证无损且保依赖，BCNF 不保证保依赖。</p>
   </div>
 
-  <h3>5. 判最高范式的顺序</h3>
-  <ol>
-    <li>先求全部候选键和主属性。</li>
-    <li>BCNF：每条非平凡 X→A，X 都是超键吗？都是 → BCNF。</li>
-    <li>3NF：不是超键的那些 FD，右边 A 都是主属性吗？都是 → 3NF。</li>
-    <li>2NF：有没有“候选键的真子集 → 非主属性”？没有 → 2NF；有 → 只到 1NF。</li>
-    <li>每一步都写出违规的那条具体 FD 和它的闭包，作为证据。</li>
-  </ol>
+  <h3>6. 最小覆盖</h3>
+  <div class="why"><b>先弄懂</b>
+    <p>把 FD 集合化简成等价的最简形式，三步：</p>
+    <ol><li>右边拆成单个属性（A→BC 拆成 A→B、A→C）。</li><li>去掉左边多余的属性：对 XY→A，如果只用 X 算闭包就已经含 A，Y 就多余。</li><li>去掉多余的 FD：去掉某条后，用剩下的还能推出它，就删掉。</li></ol>
+  </div>
+  <div class="ex"><b>例：F = {A→BC, B→C, AB→C}</b>
+    <ol><li>拆右边：A→B，A→C，B→C，AB→C。</li><li>AB→C：只用 A，A⁺ = ABC 已含 C → B 多余，变成 A→C（和已有的重复）。</li><li>A→C：去掉后用 A→B、B→C 仍能推出 → 删掉。</li><li>最小覆盖：<b>{A→B, B→C}</b>。</li></ol>
+  </div>
+
+  <h3>7. 3NF 综合（一定无损、一定保依赖）</h3>
+  <div class="why"><b>先弄懂</b>
+    <ol><li>求最小覆盖。</li><li>每条 FD（左边相同的合并）建一张表 X∪A。</li><li>删掉被其他表完全包含的表。</li><li>如果没有任何一张表包含原 R 的某个候选键，再<b>补一张键表</b>。（这一步保证无损。）</li></ol>
+  </div>
+  <div class="ex"><b>例：R(A,B,C,D,E)，F = {A→B, B→C}</b>
+    <ol>
+      <li>最小覆盖就是 {A→B, B→C}。</li>
+      <li>建表：AB、BC。</li>
+      <li>没有被包含的表。</li>
+      <li>求键：A 只在左（L），D、E 哪里都不出现（N）→ ADE 必在键里；ADE⁺ = ABCDE，键是 ADE。AB、BC 都不包含 ADE → <b>补一张 ADE</b>。</li>
+      <li>结果 <b>AB、BC、ADE</b>。（课上 BankLoans 补的 Borrower(customer, loan) 就是这一步。）</li>
+    </ol>
+  </div>
+
+  <div class="sheetline">找键：只在左/不出现→必在键；只在右→必不在；先算 L⁺ 再加 LR<br>最小覆盖：拆右边 → 删左边多余 → 删多余 FD<br>3NF 综合：最小覆盖 → 每条 FD 一表 → 删被包含 → 无表含键则补键表（无损+保依赖）<br>BCNF 分解：X∪Y 和 R−(Y−X)，一定无损，可能丢依赖（ABC→D, D→A）<br>最高范式：BCNF → 3NF → 2NF 依次查，写违规 FD + 闭包</div>
 </div>
 </section>
 
 <!-- ============ Q14 ============ -->
 <section class="band alt sec" id="q14">
 <div class="wrap">
-  <h2>Q14 可串行化（20 分）要补的</h2>
-  <p class="lead">你纸上两事务的 CSR、VSR 和拓扑序都写对了，缺的是三事务的视图可串行判断。</p>
+  <h2>Q14 可串行化（20 分）</h2>
+  <p class="lead">概念见上面“事务”一节。你纸上两事务的 CSR、VSR 和拓扑序都写对了，这里补完整答题步骤和三事务的视图判断。</p>
 
-  <h3>三事务 VSR：用两条约束排除，不用硬试 6 种</h3>
-  <ul>
-    <li>如果某个事务读的是<b>初值</b>，那它必须排在所有写这个数据项的其他事务之前。</li>
-    <li><b>最终写者</b>必须排在所有写这个数据项的事务最后。</li>
-    <li>如果有“Ti 读自 Tj 的写”，那 Tj 必须在 Ti 前面，且中间不能有别的事务写这个数据项。</li>
-  </ul>
+  <h3>1. 完整答题步骤</h3>
+  <ol>
+    <li>给每个操作编号 ①②③…。</li>
+    <li>按数据项分组，列出所有冲突对（不同事务、同一项、至少一个写），写清“①③ WR T1→T2”。</li>
+    <li>画优先图。</li>
+    <li>无环：写出所有拓扑序，每个都是等价串行序 → CSR。有环：写出环 → 不是 CSR。</li>
+    <li>不是 CSR 时继续查 VSR：记录每次读读自谁（初值或哪个事务）、每个数据项的最终写者，和候选串行序逐项比。</li>
+  </ol>
 
+  <h3>2. 三事务 VSR：用约束排除，不用硬试 6 种</h3>
+  <div class="why"><b>先弄懂</b>
+    <ul>
+      <li>某事务读的是<b>初值</b> → 它必须排在所有<b>其他</b>写这个数据项的事务之前。</li>
+      <li>某事务是数据项的<b>最终写者</b> → 它必须排在所有写这个数据项的事务最后。</li>
+      <li>Ti 读到了 Tj 写的值 → Tj 在 Ti 前面，且中间不能有别的事务写这一项。</li>
+    </ul>
+  </div>
   <div class="ex"><b>例（W11-C03 原题）：S = r1(X), w2(X), w1(X), w3(X)</b>
-    <p><b>第一步：CSR。</b>列出所有冲突对：</p>
+    <p><b>CSR：</b></p>
     <div class="tw"><table>
       <tr><th>操作对</th><th>类型</th><th>边</th></tr>
       <tr><td>r1(X) … w2(X)</td><td>RW</td><td>T1 → T2</td></tr>
@@ -771,18 +1105,14 @@ FOR EACH ROW EXECUTE FUNCTION log_rating();</pre>
       <tr><td>w2(X) … w3(X)</td><td>WW</td><td>T2 → T3</td></tr>
       <tr><td>w1(X) … w3(X)</td><td>WW</td><td>T1 → T3</td></tr>
     </table></div>
-    <p>T1 → T2 和 T2 → T1 成环 → <b>不是 CSR</b>。</p>
-    <p><b>第二步：VSR。</b>记录读来源和最终写者：r1(X) 读的是初值；X 的最终写者是 T3。</p>
-    <ul>
-      <li>r1 读初值 → T1 要排在 T2、T3 之前。</li>
-      <li>T3 是最终写者 → T3 排最后。</li>
-      <li>只剩 <b>T1, T2, T3</b>。验证：串行时 r1 读初值 ✓，最后写的是 T3 ✓。</li>
-    </ul>
-    <p>结论：S 不是 CSR，但视图等价于 T1→T2→T3，是 VSR。T2、T3 都是盲写，这也符合“VSR 非 CSR 必有盲写”。</p>
+    <p>T1→T2 和 T2→T1 成环 → <b>不是 CSR</b>。</p>
+    <p><b>VSR：</b>r1(X) 读初值；X 的最终写者是 T3。</p>
+    <ul><li>r1 读初值 → T1 排在 T2、T3 之前。</li><li>T3 最终写 → T3 最后。</li><li>只剩 <b>T1, T2, T3</b>。验证：r1 读初值 ✓，最后写的是 T3 ✓。</li></ul>
+    <p>结论：不是 CSR，但视图等价于 T1→T2→T3，是 VSR。T2、T3 是盲写，符合“VSR 非 CSR 必有盲写”。</p>
   </div>
 
-  <h3>两事务时的写法</h3>
-  <p>两种串行序都写出来，各填“每次读读自谁”和“每个数据项的最终写者”，逐项和原调度比，写“符合 / 不符”。你纸上 ①W1(X) ②W2(X) ③r2(X) ④W1(X) 那道就是这样做的，格式很好。</p>
+  <h3>3. 两事务的写法</h3>
+  <p>两种串行序都写出来，各填“每次读读自谁”和“最终写者”，逐项和原调度比，写“符合 / 不符”。你纸上 ①W1(X) ②W2(X) ③r2(X) ④W1(X) 那道就是这样做的：T1,T2 最终写者不符，T2,T1 全部符合 → 非 CSR，是 VSR（等价 T2→T1）。格式很好，照着写。</p>
 </div>
 </section>
 
